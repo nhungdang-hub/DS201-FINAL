@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# News full text and derived datasets may be copyrighted.
+data/raw/
+data/normalized/
+data/processed/
+data/splits/
+data/reports/
+data/versions/
+*.jsonl
+*.zip
+checkpoints/
+models/

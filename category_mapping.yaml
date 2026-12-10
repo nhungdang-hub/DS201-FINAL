@@ -1,0 +1,76 @@
+mapping:
+  Bất động sản: kinh_doanh
+  Công nghệ: cong_nghe
+  Du lịch: du_lich
+  Giáo dục: giao_duc
+  Khoa học công nghệ: cong_nghe
+  Khác: khac
+  Kinh doanh: kinh_doanh
+  Lao động - Việc làm: kinh_doanh
+  Nội vụ: thoi_su
+  Pháp luật: phap_luat
+  Sức khoẻ: suc_khoe
+  Sức khỏe: suc_khoe
+  Thế giới: the_gioi
+  Thể thao: the_thao
+  Thời sự: thoi_su
+  Thời tiết: thoi_su
+  Tình yêu - Giới tính: doi_song
+  Tấm lòng nhân ái: doi_song
+  am-thuc: doi_song
+  bat-dong-san: kinh_doanh
+  biết để khỏe: suc_khoe
+  cac-benh: suc_khoe
+  chuyển đổi số: cong_nghe
+  chuyện pháp đình: phap_luat
+  chân dung nhà giáo: giao_duc
+  chứng khoán: kinh_doanh
+  cong-nghe: cong_nghe
+  cong_nghe: cong_nghe
+  câu chuyện giáo dục: giao_duc
+  cơ hội du lịch: du_lich
+  dinh dưỡng: suc_khoe
+  dinh-duong: suc_khoe
+  doanh nghiệp: kinh_doanh
+  doanh nghiệp niêm yết: kinh_doanh
+  doi-song: doi_song
+  doi-song/cooking: doi_song
+  doi_song: doi_song
+  du-lich: du_lich
+  du_lich: du_lich
+  giao-duc: giao_duc
+  giao_duc: giao_duc
+  hướng dẫn đầu tư: kinh_doanh
+  khac: khac
+  kinh-doanh: kinh_doanh
+  kinh_doanh: kinh_doanh
+  loi-song: doi_song
+  marathon: the_thao
+  mua sắm: doi_song
+  nhà đất: kinh_doanh
+  nhịp sống học đường: giao_duc
+  nhịp sống số: cong_nghe
+  nhịp sống trẻ: doi_song
+  phap-luat: phap_luat
+  phap_luat: phap_luat
+  pháp lý: phap_luat
+  phòng mạch: suc_khoe
+  suc-khoe: suc_khoe
+  suc_khoe: suc_khoe
+  the-gioi: the_gioi
+  the-thao: the_thao
+  the_gioi: the_gioi
+  the_thao: the_thao
+  thoi-su: thoi_su
+  thoi-su/huong-toi-ky-nguyen-moi: thoi_su
+  thoi_su: thoi_su
+  thị trường: kinh_doanh
+  thời tiết: thoi_su
+  tin tức thị trường: kinh_doanh
+  tuyển sinh: giao_duc
+  tài chính: kinh_doanh
+  việc làm: kinh_doanh
+  võ thuật: the_thao
+  xã hội: thoi_su
+  Đời sống: doi_song
+  ẩm thực: doi_song

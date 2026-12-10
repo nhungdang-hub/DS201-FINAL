@@ -1,0 +1,20 @@
+quality:
+  min_content_words: 100
+  min_title_words: 5
+  max_title_words: 30
+dedup:
+  near_duplicate_review_similarity: 0.88
+  near_duplicate_auto_similarity: 0.98
+  shingle_size: 5
+  simhash_max_distance: 8
+  sketch_size: 64
+  rare_sketch_keys: 8
+  max_candidate_bucket: 200
+split:
+  train: 0.8
+  validation: 0.1
+  test: 0.1
+review_sample_per_source: 20
+cleaning:
+  remove_exact_lines: ["Xem thêm", "Đọc thêm", "Tin liên quan", "Quảng cáo", "ADVERTISEMENT"]
+
