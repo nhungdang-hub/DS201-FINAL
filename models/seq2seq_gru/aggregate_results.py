@@ -27,8 +27,10 @@ def aggregate(outputs: Path, output_dir: Path) -> dict[str, int]:
         row.update({f"lead1_{key}": value for key, value in lead.items()})
         rows.append(row)
     rows.sort(key=lambda row: row["experiment"])
+    ablation_names = ("baseline", "attention")
     ablation = [row for row in rows if row["num_beams"] == 1 and any(
-        part.lower() in {"baseline", "attention"} for part in Path(row["experiment"]).parts)]
+        part.lower() in ablation_names or part.lower().startswith(("baseline_", "attention_"))
+        for part in Path(row["experiment"]).parts)]
     decoding = [row for row in rows if row["num_beams"] in {1, 3, 5} and any(
         part.lower() in {"greedy", "beam3", "beam5", "decoding"}
         for part in Path(row["experiment"]).parts)]
