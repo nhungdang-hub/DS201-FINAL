@@ -1,0 +1,89 @@
+{
+  "project": "Vietnamese News Headline Generation",
+  "release_version": "v1.1",
+  "report_date": "2026-12-10",
+  "status": "VALIDATED_NOT_FROZEN",
+  "dataset": {
+    "records": 90782,
+    "schema": [
+      "id",
+      "text",
+      "summary",
+      "source"
+    ],
+    "splits": {
+      "train": 72604,
+      "validation": 9089,
+      "test": 9089
+    },
+    "sources": {
+      "dantri": 29338,
+      "tuoitre": 31448,
+      "vnexpress": 29996
+    },
+    "categories": {
+      "cong_nghe": 4701,
+      "doi_song": 5636,
+      "du_lich": 3655,
+      "giao_duc": 6986,
+      "khac": 13522,
+      "kinh_doanh": 14454,
+      "phap_luat": 6442,
+      "suc_khoe": 5212,
+      "the_gioi": 9352,
+      "the_thao": 8616,
+      "thoi_su": 12206
+    }
+  },
+  "manual_review": {
+    "approved_decisions": 250,
+    "unresolved_decisions": 0,
+    "records_removed_from_base": 57,
+    "title_leakage_fixes": 22,
+    "approved_category_mappings": 41,
+    "remaining_manual_near_components": 1,
+    "remaining_component_policy": "USER_APPROVED_KEEP_ALL"
+  },
+  "final_text_cleaning": {
+    "status": "PASS",
+    "records_modified": 676,
+    "fields_modified": {
+      "content": 645,
+      "description": 25,
+      "title": 16
+    },
+    "issues_before": {
+      "bom": 6,
+      "hidden_unicode": 482,
+      "unicode_whitespace": 206
+    },
+    "records_with_issues_after": 0
+  },
+  "integrity": {
+    "release_audit": "PASS",
+    "duplicate_ids": 0,
+    "duplicate_urls": 0,
+    "empty_title_or_content": 0,
+    "title_leakage_remaining": 0,
+    "approved_drops_remaining": 0,
+    "near_pairs_across_splits": 0,
+    "near_components_across_splits": 0,
+    "cross_split_ids": 0,
+    "tests_passed_for_public_preprocessing_subset": 31
+  },
+  "artifact_sha256": {
+    "dataset_splits_v1_1.zip": "a08865e5402fbf95235954b69f2cbba6e969d1f1a5b606d88366e9a18be12ceb",
+    "manifest.json": "693a4215abf58a7955167495b8a061372d17dc0a921d81cf7ca283fe2896cf1a",
+    "processed/training_ready.jsonl": "a1e31961b4b744397f6eca0d19b9b022330f390153b4ed5ed159282057a4bc79",
+    "processed/unified_clean.jsonl": "619a28aa3fb1416ed71a3a16cd5afb409efe267f612af26766c90c7d8b17420f",
+    "splits/test.jsonl": "072cf2a2d8f931c5c4bd3f5c5e0ba5757a7363fc5e2b411d614bec1f1066501d",
+    "splits/train.jsonl": "d74460d54fdda14cd75a9a3c785fee43c22f6d45230edfa1c9f955a343972f98",
+    "splits/validation.jsonl": "6e4fc40c1122e329a4706a94782c420538270ad8d3a138164dc0e2991bfac524"
+  },
+  "publication": {
+    "dataset_full_text_committed_to_git": false,
+    "copyrighted_examples_in_report": false,
+    "absolute_local_paths_in_report": false,
+    "dataset_freeze_performed": false
+  }
+}

@@ -1,6 +1,6 @@
 # Vietnamese News Headline Dataset Pipeline
 
-Pipeline này chuẩn hóa và hợp nhất dữ liệu VnExpress, Dân trí và Tuổi Trẻ cho bài toán sinh tiêu đề. Pipeline không sửa dữ liệu raw, không tải lại nội dung từ web, không tokenization và không huấn luyện mô hình.
+Phần preprocessing chuẩn hóa và hợp nhất dữ liệu VnExpress, Dân trí và Tuổi Trẻ cho bài toán sinh tiêu đề; phần TV1 bên dưới triển khai tokenizer và Seq2Seq GRU. Pipeline preprocessing không sửa dữ liệu raw hoặc tải lại nội dung từ web.
 
 ## Dữ liệu và schema
 
@@ -81,4 +81,141 @@ Test không dùng Internet:
 ```powershell
 python -m pytest tests/preprocessing -q
 ```
+
+## TV1 — Seq2Seq GRU và Bahdanau Attention
+
+Dataset chính thức cho mô hình là release `v1.2-30k`: 24.000 train, 3.000 validation và
+3.000 test, seed 42, lấy mẫu xác định theo nguồn trong các split v1.1 đã audit. Bộ v1.1 gồm
+90.782 mẫu chỉ là parent population, không phải dataset dùng cho thí nghiệm cuối. Encoder chỉ
+nhận trường `text`; `summary`, `source` và metadata không được đưa vào encoder.
+
+Các JSONL toàn văn không được commit vào GitHub. `dataset_30k_manifest.json`,
+`dataset_30k_audit.json` và checksum công khai xác định chính xác phiên bản cần tải từ kho dữ liệu
+được nhóm cấp quyền.
+
+### Cài đặt và audit dữ liệu
+
+```powershell
+python -m pip install -r requirements.txt
+python -m models.seq2seq_gru.data_audit `
+  --split-dir data/versions/v1_2_30k/release/splits `
+  --output reports/seq2seq_gru/dataset_validation_30k.json
+```
+
+### Train tokenizer từ train split
+
+```powershell
+python -m models.seq2seq_gru.tokenizer `
+  --train data/versions/v1_2_30k/release/splits/train.jsonl `
+  --validation data/versions/v1_2_30k/release/splits/validation.jsonl `
+  --test data/versions/v1_2_30k/release/splits/test.jsonl `
+  --output-dir outputs/seq2seq_gru/tokenizer_v1_2_30k `
+  --vocab-size 16000
+```
+
+Nếu `spm.model` đã tồn tại, lệnh chỉ tính lại statistics và không train lại tokenizer.
+
+### Tests, smoke và overfit
+
+```powershell
+python -m pytest tests/seq2seq_gru -q
+
+python -m models.seq2seq_gru.train `
+  --config configs/seq2seq_gru/smoke.yaml `
+  --train data/versions/v1_2_30k/release/splits/train.jsonl `
+  --validation data/versions/v1_2_30k/release/splits/train.jsonl `
+  --tokenizer outputs/seq2seq_gru/tokenizer_v1_2_30k/spm.model `
+  --output-dir outputs/seq2seq_gru/smoke_v1_2_30k `
+  --max-train-samples 4 --max-val-samples 4
+
+python -m models.seq2seq_gru.train `
+  --config configs/seq2seq_gru/overfit32.yaml `
+  --train data/versions/v1_2_30k/release/splits/train.jsonl `
+  --validation data/versions/v1_2_30k/release/splits/train.jsonl `
+  --tokenizer outputs/seq2seq_gru/tokenizer_v1_2_30k/spm.model `
+  --output-dir outputs/seq2seq_gru/overfit32_v1_2_30k `
+  --max-train-samples 32 --max-val-samples 32
+
+# Pilot có giới hạn, không dùng test set
+python -m models.seq2seq_gru.train `
+  --config configs/seq2seq_gru/pilot.yaml `
+  --train data/versions/v1_2_30k/release/splits/train.jsonl `
+  --validation data/versions/v1_2_30k/release/splits/validation.jsonl `
+  --tokenizer outputs/seq2seq_gru/tokenizer_v1_2_30k/spm.model `
+  --output-dir outputs/seq2seq_gru/pilot_v1_2_30k `
+  --max-train-samples 1000 --max-val-samples 200
+```
+
+Overfit dùng cùng 32 mẫu thuộc train cho cả loss train và kiểm tra ghi nhớ; không dùng validation/test.
+
+### Full training và resume
+
+```powershell
+# Baseline không attention
+python -m models.seq2seq_gru.train `
+  --config configs/seq2seq_gru/baseline.yaml `
+  --train data/versions/v1_2_30k/release/splits/train.jsonl `
+  --validation data/versions/v1_2_30k/release/splits/validation.jsonl `
+  --tokenizer outputs/seq2seq_gru/tokenizer_v1_2_30k/spm.model `
+  --output-dir outputs/seq2seq_gru/baseline_v1_2_30k
+
+# Proposed model có Bahdanau attention
+python -m models.seq2seq_gru.train `
+  --config configs/seq2seq_gru/attention.yaml `
+  --train data/versions/v1_2_30k/release/splits/train.jsonl `
+  --validation data/versions/v1_2_30k/release/splits/validation.jsonl `
+  --tokenizer outputs/seq2seq_gru/tokenizer_v1_2_30k/spm.model `
+  --output-dir outputs/seq2seq_gru/attention_v1_2_30k
+
+# Resume, giữ nguyên epoch/optimizer/scheduler/scaler/early stopping
+python -m models.seq2seq_gru.train `
+  --config configs/seq2seq_gru/attention.yaml `
+  --train data/versions/v1_2_30k/release/splits/train.jsonl `
+  --validation data/versions/v1_2_30k/release/splits/validation.jsonl `
+  --tokenizer outputs/seq2seq_gru/tokenizer_v1_2_30k/spm.model `
+  --output-dir outputs/seq2seq_gru/attention_v1_2_30k `
+  --resume outputs/seq2seq_gru/attention_v1_2_30k/last.pt
+```
+
+Không dùng test set trong train, early stopping hoặc lựa chọn checkpoint.
+
+### Evaluation, Greedy/Beam Search và inference
+
+```powershell
+python -m models.seq2seq_gru.evaluate `
+  --config configs/seq2seq_gru/attention.yaml `
+  --checkpoint outputs/seq2seq_gru/attention_v1_2_30k/best.pt `
+  --tokenizer outputs/seq2seq_gru/tokenizer_v1_2_30k/spm.model `
+  --data data/versions/v1_2_30k/release/splits/test.jsonl `
+  --output-dir outputs/seq2seq_gru/attention_v1_2_30k/beam3 `
+  --num-beams 3
+
+python -m models.seq2seq_gru.inference `
+  --config configs/seq2seq_gru/attention.yaml `
+  --checkpoint outputs/seq2seq_gru/attention_v1_2_30k/best.pt `
+  --tokenizer outputs/seq2seq_gru/tokenizer_v1_2_30k/spm.model `
+  --text "Nội dung bài báo cần sinh tiêu đề" `
+  --num-beams 5
+
+# Inference cả file JSONL; mỗi dòng phải có id và text
+python -m models.seq2seq_gru.inference `
+  --config configs/seq2seq_gru/attention.yaml `
+  --checkpoint outputs/seq2seq_gru/attention_v1_2_30k/best.pt `
+  --tokenizer outputs/seq2seq_gru/tokenizer_v1_2_30k/spm.model `
+  --input-jsonl path/to/articles.jsonl `
+  --output-jsonl outputs/seq2seq_gru/inference_predictions.jsonl `
+  --num-beams 3
+
+python -m models.seq2seq_gru.aggregate_results `
+  --outputs outputs/seq2seq_gru `
+  --output-dir reports/seq2seq_gru
+```
+
+Training tạo `training_history.json`, validation summary và loss/ROUGE curves từ số liệu thật.
+Evaluation attention bằng greedy search còn tạo attention heatmap; script tổng hợp chỉ ghi các
+bảng experiment/ablation/decoding khi đã tìm thấy kết quả tương ứng, không dựng số liệu giả.
+
+Trên Kaggle/Colab, mount hoặc upload repository và shared splits, cài `requirements.txt`,
+đặt working directory tại repository root rồi dùng nguyên các CLI trên. Không đổi seed/split giữa
+baseline và attention. Notebook `notebooks/train_seq2seq_gru.ipynb` chỉ điều phối các module này.
 

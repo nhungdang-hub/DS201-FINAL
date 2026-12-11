@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "splits": {
+    "train": {
+      "records": 24000,
+      "sources": {
+        "dantri": 7756,
+        "tuoitre": 8313,
+        "vnexpress": 7931
+      },
+      "content_words": {
+        "min": 64,
+        "max": 6372,
+        "mean": 714.551125,
+        "median": 640.0,
+        "p95": 1380,
+        "p99": 1943
+      },
+      "title_words": {
+        "min": 2,
+        "max": 30,
+        "mean": 13.898708333333333,
+        "median": 14.0,
+        "p95": 20,
+        "p99": 22
+      }
+    },
+    "validation": {
+      "records": 3000,
+      "sources": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "content_words": {
+        "min": 70,
+        "max": 3470,
+        "mean": 709.335,
+        "median": 636.0,
+        "p95": 1428,
+        "p99": 1890
+      },
+      "title_words": {
+        "min": 4,
+        "max": 28,
+        "mean": 13.998,
+        "median": 14.0,
+        "p95": 20,
+        "p99": 23
+      }
+    },
+    "test": {
+      "records": 3000,
+      "sources": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "content_words": {
+        "min": 102,
+        "max": 3949,
+        "mean": 717.2946666666667,
+        "median": 640.0,
+        "p95": 1415,
+        "p99": 1992
+      },
+      "title_words": {
+        "min": 3,
+        "max": 27,
+        "mean": 13.898666666666667,
+        "median": 14.0,
+        "p95": 19,
+        "p99": 23
+      }
+    }
+  },
+  "files_sha256": {
+    "train": "4dc412bb3777264f5cd37a73c83fc842eb394dd3cbc5e3da97a93346edd6c8ef",
+    "validation": "49e3137bb28f985e2f89fc38fc402b4238abe927c302a3ed1aac8ffac728efd3",
+    "test": "1f9e888085af5119f767982991eb5daf776599c3fc36a7ca221cd1779a94720f"
+  },
+  "errors": []
+}

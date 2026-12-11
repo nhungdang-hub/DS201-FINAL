@@ -1,0 +1,77 @@
+{
+  "name": "v1.2-30k",
+  "status": "FINAL_FOR_MODELING",
+  "release_date": "2026-12-12",
+  "parent_release": "data/versions/v1_1/release/splits",
+  "selection": "within_existing_splits_stratified_by_source",
+  "seed": 42,
+  "requested_total": 30000,
+  "ratios": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "schema": [
+    "id",
+    "text",
+    "summary",
+    "source"
+  ],
+  "splits": {
+    "train": {
+      "target": 24000,
+      "source_quotas": {
+        "dantri": 7756,
+        "tuoitre": 8313,
+        "vnexpress": 7931
+      },
+      "source_counts": {
+        "dantri": 7756,
+        "tuoitre": 8313,
+        "vnexpress": 7931
+      },
+      "parent_records": 72604,
+      "parent_sha256": "d74460d54fdda14cd75a9a3c785fee43c22f6d45230edfa1c9f955a343972f98",
+      "sha256": "4dc412bb3777264f5cd37a73c83fc842eb394dd3cbc5e3da97a93346edd6c8ef"
+    },
+    "validation": {
+      "target": 3000,
+      "source_quotas": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "source_counts": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "parent_records": 9089,
+      "parent_sha256": "6e4fc40c1122e329a4706a94782c420538270ad8d3a138164dc0e2991bfac524",
+      "sha256": "49e3137bb28f985e2f89fc38fc402b4238abe927c302a3ed1aac8ffac728efd3"
+    },
+    "test": {
+      "target": 3000,
+      "source_quotas": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "source_counts": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "parent_records": 9089,
+      "parent_sha256": "072cf2a2d8f931c5c4bd3f5c5e0ba5757a7363fc5e2b411d614bec1f1066501d",
+      "sha256": "1f9e888085af5119f767982991eb5daf776599c3fc36a7ca221cd1779a94720f"
+    }
+  },
+  "actual_total": 30000,
+  "integrity": {
+    "unique_ids": 30000,
+    "cross_split_ids": 0,
+    "exact_duplicate_content_across_splits": 0,
+    "parent_files_modified": false
+  }
+}

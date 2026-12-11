@@ -1,0 +1,31 @@
+seed: 42
+model:
+  vocab_size: 16000
+  embedding_dim: 256
+  hidden_size: 256
+  num_layers: 2
+  dropout: 0.2
+  attention_dim: 256
+  bidirectional: false
+  use_attention: true
+data:
+  max_source_length: 512
+  max_target_length: 64
+training:
+  batch_size: 16
+  learning_rate: 0.001
+  optimizer: adam
+  max_epochs: 30
+  teacher_forcing_ratio: 1.0
+  gradient_clip: 1.0
+  gradient_accumulation_steps: 1
+  early_stopping_patience: 5
+  best_model_metric: rougeL
+  validation_generation_samples: 1000
+  num_workers: 0
+  amp: true
+generation:
+  strategy: greedy
+  max_new_tokens: 63
+  beam_size: 1
+  length_penalty: 1.0

@@ -1,0 +1,9 @@
+seed: 42
+model: {vocab_size: 16000, embedding_dim: 64, hidden_size: 64, num_layers: 1, dropout: 0.0, attention_dim: 64, bidirectional: false, use_attention: true}
+data: {max_source_length: 128, max_target_length: 32}
+training:
+  {batch_size: 8, learning_rate: 0.005, optimizer: adam, max_epochs: 12,
+   teacher_forcing_ratio: 1.0, gradient_clip: 1.0, gradient_accumulation_steps: 1,
+   early_stopping_patience: 12, best_model_metric: rougeL,
+   validation_generation_samples: 4, num_workers: 0, amp: false}
+generation: {strategy: greedy, max_new_tokens: 24, beam_size: 1, length_penalty: 1.0}

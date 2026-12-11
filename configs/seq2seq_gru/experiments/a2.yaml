@@ -1,0 +1,3 @@
+extends: ../attention.yaml
+model:
+  hidden_size: 512

@@ -1,89 +1,49 @@
 {
   "project": "Vietnamese News Headline Generation",
-  "release_version": "v1.1",
-  "report_date": "2026-12-10",
-  "status": "VALIDATED_NOT_FROZEN",
-  "dataset": {
+  "release_version": "v1.2-30k",
+  "release_date": "2026-12-12",
+  "status": "FINAL_FOR_MODELING",
+  "parent_release": {
+    "version": "v1.1",
     "records": 90782,
-    "schema": [
-      "id",
-      "text",
-      "summary",
-      "source"
-    ],
+    "role": "cleaned parent population; not the final modeling dataset"
+  },
+  "dataset": {
+    "records": 30000,
+    "schema": ["id", "text", "summary", "source"],
     "splits": {
-      "train": 72604,
-      "validation": 9089,
-      "test": 9089
+      "train": 24000,
+      "validation": 3000,
+      "test": 3000
     },
     "sources": {
-      "dantri": 29338,
-      "tuoitre": 31448,
-      "vnexpress": 29996
+      "dantri": 9696,
+      "tuoitre": 10391,
+      "vnexpress": 9913
     },
-    "categories": {
-      "cong_nghe": 4701,
-      "doi_song": 5636,
-      "du_lich": 3655,
-      "giao_duc": 6986,
-      "khac": 13522,
-      "kinh_doanh": 14454,
-      "phap_luat": 6442,
-      "suc_khoe": 5212,
-      "the_gioi": 9352,
-      "the_thao": 8616,
-      "thoi_su": 12206
+    "selection": {
+      "seed": 42,
+      "method": "deterministic sampling within existing audited splits, stratified by source",
+      "split_membership_policy": "parent split boundaries preserved"
     }
   },
-  "manual_review": {
-    "approved_decisions": 250,
-    "unresolved_decisions": 0,
-    "records_removed_from_base": 57,
-    "title_leakage_fixes": 22,
-    "approved_category_mappings": 41,
-    "remaining_manual_near_components": 1,
-    "remaining_component_policy": "USER_APPROVED_KEEP_ALL"
-  },
-  "final_text_cleaning": {
-    "status": "PASS",
-    "records_modified": 676,
-    "fields_modified": {
-      "content": 645,
-      "description": 25,
-      "title": 16
-    },
-    "issues_before": {
-      "bom": 6,
-      "hidden_unicode": 482,
-      "unicode_whitespace": 206
-    },
-    "records_with_issues_after": 0
-  },
   "integrity": {
-    "release_audit": "PASS",
-    "duplicate_ids": 0,
-    "duplicate_urls": 0,
-    "empty_title_or_content": 0,
-    "title_leakage_remaining": 0,
-    "approved_drops_remaining": 0,
-    "near_pairs_across_splits": 0,
-    "near_components_across_splits": 0,
+    "audit": "PASS",
+    "public_tests_passed": 39,
+    "unique_ids": 30000,
     "cross_split_ids": 0,
-    "tests_passed_for_public_preprocessing_subset": 31
+    "exact_duplicate_content_across_splits": 0,
+    "parent_files_modified": false
   },
   "artifact_sha256": {
-    "dataset_splits_v1_1.zip": "a08865e5402fbf95235954b69f2cbba6e969d1f1a5b606d88366e9a18be12ceb",
-    "manifest.json": "693a4215abf58a7955167495b8a061372d17dc0a921d81cf7ca283fe2896cf1a",
-    "processed/training_ready.jsonl": "a1e31961b4b744397f6eca0d19b9b022330f390153b4ed5ed159282057a4bc79",
-    "processed/unified_clean.jsonl": "619a28aa3fb1416ed71a3a16cd5afb409efe267f612af26766c90c7d8b17420f",
-    "splits/test.jsonl": "072cf2a2d8f931c5c4bd3f5c5e0ba5757a7363fc5e2b411d614bec1f1066501d",
-    "splits/train.jsonl": "d74460d54fdda14cd75a9a3c785fee43c22f6d45230edfa1c9f955a343972f98",
-    "splits/validation.jsonl": "6e4fc40c1122e329a4706a94782c420538270ad8d3a138164dc0e2991bfac524"
+    "splits/train.jsonl": "4dc412bb3777264f5cd37a73c83fc842eb394dd3cbc5e3da97a93346edd6c8ef",
+    "splits/validation.jsonl": "49e3137bb28f985e2f89fc38fc402b4238abe927c302a3ed1aac8ffac728efd3",
+    "splits/test.jsonl": "1f9e888085af5119f767982991eb5daf776599c3fc36a7ca221cd1779a94720f",
+    "tokenizer/spm.model": "454f671d79bcb0572494a3d629e95e25b0c54f6458ae2879fbd7fdd19ada1587"
   },
   "publication": {
-    "dataset_full_text_committed_to_git": false,
-    "copyrighted_examples_in_report": false,
-    "absolute_local_paths_in_report": false,
-    "dataset_freeze_performed": false
+    "full_text_committed_to_git": false,
+    "dataset_freeze_performed": false,
+    "model_training_status": "PENDING_FINAL_RUNS"
   }
 }

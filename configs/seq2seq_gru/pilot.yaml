@@ -1,0 +1,5 @@
+extends: attention.yaml
+training:
+  max_epochs: 3
+  early_stopping_patience: 3
+  validation_generation_samples: 200

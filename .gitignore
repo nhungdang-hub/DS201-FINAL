@@ -12,4 +12,8 @@ data/versions/
 *.jsonl
 *.zip
 checkpoints/
-models/
+outputs/
+*.model
+*.vocab
+*.pt
+*.pth
