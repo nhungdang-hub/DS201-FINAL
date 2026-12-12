@@ -1,0 +1,143 @@
+{
+  "dataset": "hnhung/DS201",
+  "revision": "f893f4ada30aae3c915e07a8330ed96ab06e0848",
+  "status": "PASS",
+  "splits": {
+    "train": {
+      "rows": 24000,
+      "schema_errors": 0,
+      "declared_schema_ok": true,
+      "invalid_values": {
+        "id": 0,
+        "text": 0,
+        "summary": 0,
+        "source": 0
+      },
+      "source_counts": {
+        "dantri": 7756,
+        "tuoitre": 8313,
+        "vnexpress": 7931
+      },
+      "unexpected_sources": [],
+      "duplicate_ids": 0,
+      "duplicate_articles": 0,
+      "first_line_title_matches": 0,
+      "whitespace_lengths": {
+        "text": {
+          "min": 64,
+          "mean": 714.55,
+          "median": 640.0,
+          "p90": 1181.0,
+          "p95": 1380.0,
+          "p99": 1943.0,
+          "max": 6372
+        },
+        "summary": {
+          "min": 2,
+          "mean": 13.9,
+          "median": 14.0,
+          "p90": 18.0,
+          "p95": 20.0,
+          "p99": 22.0,
+          "max": 30
+        }
+      }
+    },
+    "validation": {
+      "rows": 3000,
+      "schema_errors": 0,
+      "declared_schema_ok": true,
+      "invalid_values": {
+        "id": 0,
+        "text": 0,
+        "summary": 0,
+        "source": 0
+      },
+      "source_counts": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "unexpected_sources": [],
+      "duplicate_ids": 0,
+      "duplicate_articles": 0,
+      "first_line_title_matches": 0,
+      "whitespace_lengths": {
+        "text": {
+          "min": 70,
+          "mean": 709.34,
+          "median": 636.0,
+          "p90": 1166.0,
+          "p95": 1428.0,
+          "p99": 1890.09,
+          "max": 3470
+        },
+        "summary": {
+          "min": 4,
+          "mean": 14.0,
+          "median": 14.0,
+          "p90": 18.0,
+          "p95": 20.0,
+          "p99": 23.0,
+          "max": 28
+        }
+      }
+    },
+    "test": {
+      "rows": 3000,
+      "schema_errors": 0,
+      "declared_schema_ok": true,
+      "invalid_values": {
+        "id": 0,
+        "text": 0,
+        "summary": 0,
+        "source": 0
+      },
+      "source_counts": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "unexpected_sources": [],
+      "duplicate_ids": 0,
+      "duplicate_articles": 0,
+      "first_line_title_matches": 0,
+      "whitespace_lengths": {
+        "text": {
+          "min": 102,
+          "mean": 717.29,
+          "median": 640.0,
+          "p90": 1162.3,
+          "p95": 1415.05,
+          "p99": 1992.21,
+          "max": 3949
+        },
+        "summary": {
+          "min": 3,
+          "mean": 13.9,
+          "median": 14.0,
+          "p90": 18.0,
+          "p95": 19.0,
+          "p99": 23.0,
+          "max": 27
+        }
+      }
+    }
+  },
+  "overlaps": {
+    "train:validation": {
+      "ids": 0,
+      "articles": 0
+    },
+    "train:test": {
+      "ids": 0,
+      "articles": 0
+    },
+    "validation:test": {
+      "ids": 0,
+      "articles": 0
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

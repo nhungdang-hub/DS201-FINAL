@@ -1,0 +1,245 @@
+{
+  "dataset": "hnhung/DS201",
+  "revision": "f893f4ada30aae3c915e07a8330ed96ab06e0848",
+  "provenance": "Recorded outputs of user-run 01_dataset.ipynb; not independently rerun on the full dataset in this environment.",
+  "total_rows": 30000,
+  "schema": {
+    "id": "string",
+    "text": "string",
+    "summary": "string",
+    "source": "string"
+  },
+  "splits": {
+    "train": {
+      "rows": 24000,
+      "source_counts": {
+        "tuoitre": 8313,
+        "vnexpress": 7931,
+        "dantri": 7756
+      },
+      "invalid_values": {
+        "id": 0,
+        "text": 0,
+        "summary": 0,
+        "source": 0
+      },
+      "duplicate_ids": 0,
+      "duplicate_articles": 0,
+      "first_line_title_matches": 0,
+      "whitespace_lengths": {
+        "text": {
+          "min": 64,
+          "mean": 714.55,
+          "median": 640,
+          "p90": 1181,
+          "p95": 1380,
+          "p99": 1943,
+          "max": 6372
+        },
+        "summary": {
+          "min": 2,
+          "mean": 13.9,
+          "median": 14,
+          "p90": 18,
+          "p95": 20,
+          "p99": 22,
+          "max": 30
+        }
+      }
+    },
+    "validation": {
+      "rows": 3000,
+      "source_counts": {
+        "tuoitre": 1039,
+        "vnexpress": 991,
+        "dantri": 970
+      },
+      "invalid_values": {
+        "id": 0,
+        "text": 0,
+        "summary": 0,
+        "source": 0
+      },
+      "duplicate_ids": 0,
+      "duplicate_articles": 0,
+      "first_line_title_matches": 0,
+      "whitespace_lengths": {
+        "text": {
+          "min": 70,
+          "mean": 709.34,
+          "median": 636,
+          "p90": 1166,
+          "p95": 1428,
+          "p99": 1890.09,
+          "max": 3470
+        },
+        "summary": {
+          "min": 4,
+          "mean": 14,
+          "median": 14,
+          "p90": 18,
+          "p95": 20,
+          "p99": 23,
+          "max": 28
+        }
+      }
+    },
+    "test": {
+      "rows": 3000,
+      "source_counts": {
+        "tuoitre": 1039,
+        "vnexpress": 991,
+        "dantri": 970
+      },
+      "invalid_values": {
+        "id": 0,
+        "text": 0,
+        "summary": 0,
+        "source": 0
+      },
+      "duplicate_ids": 0,
+      "duplicate_articles": 0,
+      "first_line_title_matches": 0,
+      "whitespace_lengths": {
+        "text": {
+          "min": 102,
+          "mean": 717.29,
+          "median": 640,
+          "p90": 1162.3,
+          "p95": 1415.05,
+          "p99": 1992.21,
+          "max": 3949
+        },
+        "summary": {
+          "min": 3,
+          "mean": 13.9,
+          "median": 14,
+          "p90": 18,
+          "p95": 19,
+          "p99": 23,
+          "max": 27
+        }
+      }
+    }
+  },
+  "overlaps": {
+    "train:validation": {
+      "ids": 0,
+      "articles": 0
+    },
+    "train:test": {
+      "ids": 0,
+      "articles": 0
+    },
+    "validation:test": {
+      "ids": 0,
+      "articles": 0
+    }
+  },
+  "tokenizer": {
+    "model": "google/mt5-small",
+    "revision": "73fb5dbe4756edadc8fbe8c769b0a109493acf7a",
+    "class": "T5Tokenizer",
+    "legacy": true,
+    "is_fast": false,
+    "vocab_size": 250100,
+    "pad_token_id": 0,
+    "eos_token_id": 1,
+    "unk_token_id": 2,
+    "environment": {
+      "python": "3.13.18",
+      "transformers": "4.51.3",
+      "sentencepiece": "0.2.3",
+      "protobuf": "6.33.6",
+      "huggingface_hub": "0.36.2",
+      "tokenizers": "0.21.4"
+    },
+    "smoke_test": "PASS"
+  },
+  "token_lengths": {
+    "split": "train",
+    "rows": 24000,
+    "add_special_tokens": true,
+    "truncation": false,
+    "padding": false,
+    "input": {
+      "min": 133,
+      "mean": 1550.73,
+      "median": 1388,
+      "p90": 2572.1,
+      "p95": 3004.05,
+      "p99": 4217.01,
+      "max": 13789
+    },
+    "target": {
+      "min": 5,
+      "mean": 30.3,
+      "median": 30,
+      "p90": 40,
+      "p95": 44,
+      "p99": 50,
+      "max": 67
+    }
+  },
+  "truncation": {
+    "definition": "Fraction of samples with full token length above limit; removed tokens divided by total tokens. Rounded percentages as displayed in notebook.",
+    "input": [
+      {
+        "max_length": 128,
+        "truncated_samples": 24000,
+        "truncated_samples_pct": 100,
+        "tokens_removed_pct": 91.75
+      },
+      {
+        "max_length": 256,
+        "truncated_samples": 23978,
+        "truncated_samples_pct": 99.91,
+        "tokens_removed_pct": 83.5
+      },
+      {
+        "max_length": 512,
+        "truncated_samples": 23262,
+        "truncated_samples_pct": 96.92,
+        "tokens_removed_pct": 67.16
+      },
+      {
+        "max_length": 1024,
+        "truncated_samples": 17442,
+        "truncated_samples_pct": 72.68,
+        "tokens_removed_pct": 38.58
+      }
+    ],
+    "target": [
+      {
+        "max_length": 32,
+        "truncated_samples": 9150,
+        "truncated_samples_pct": 38.12,
+        "tokens_removed_pct": 7.81
+      },
+      {
+        "max_length": 48,
+        "truncated_samples": 414,
+        "truncated_samples_pct": 1.72,
+        "tokens_removed_pct": 0.23
+      },
+      {
+        "max_length": 64,
+        "truncated_samples": 3,
+        "truncated_samples_pct": 0.01,
+        "tokens_removed_pct": 0.0
+      },
+      {
+        "max_length": 128,
+        "truncated_samples": 0,
+        "truncated_samples_pct": 0,
+        "tokens_removed_pct": 0
+      }
+    ]
+  },
+  "limitations": [
+    "Exact duplicates after NFC and whitespace normalization only; no independent near-duplicate audit.",
+    "Title match check only compares first nonempty line with full title.",
+    "Token lengths measured on train only.",
+    "The 0.00% removed at target length 64 is rounded, not literally zero."
+  ]
+}
