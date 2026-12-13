@@ -1,0 +1,15 @@
+# Install a hardware-appropriate PyTorch build first (>=2.6,<3).
+torch>=2.6,<3
+transformers==4.51.3
+sentencepiece==0.2.3
+protobuf==6.33.6
+huggingface-hub==0.36.2
+tokenizers==0.21.4
+datasets>=3.5,<4
+accelerate>=1.6,<2
+safetensors>=0.4,<1
+PyYAML>=6,<7
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+rouge-score==0.1.2
+pytest>=8,<9

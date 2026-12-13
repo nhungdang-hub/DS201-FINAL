@@ -1,0 +1,62 @@
+# Study Notes — mT5-small for Vietnamese headline generation
+
+## 1. Task, probability, and representation learning
+
+Input x=(x1,...,xS) from text, target y=(y1,...,yT) from summary including EOS. Tokenizer maps strings to discrete IDs; the learned shared embedding E maps IDs to vectors in R^512. Encoder contextualizes each token, and decoder represents target prefixes conditioned on that context. This is representation learning rather than manually designed features.
+
+Conditional likelihood: Pθ(y|x)=∏(t=1..T) Pθ(yt|y<t,x). MLE maximizes the sum of log likelihood on train; minimizing negative log likelihood is equivalent. The target token is a categorical one-hot label, and cross-entropy reduces to -log p(yt). In `train.py::forward` HF produces logits z[B,T,V], then CE = -(1/N) Σvalid log softmax(z)[b,t,y]; N counts labels != -100, including EOS, excluding padding. Numerically stable logsumexp avoids softmax then log underflow. `model.py::inspect_batch` recomputes CE to verify. Gradient for a valid logit is (p_j - 1[j=y])/N. No gradient for ignored positions via the CE term. Teacher forcing feeds shifted *true* prior tokens during training; prediction uses its own previous output, hence exposure bias. `tokenizer.py::shift_labels`: [y1,y2,EOS,-100] -> [PAD,y1,y2,EOS]; shift replaces any -100 with PAD. PAD is decoder start (0), not a learned distinct BOS ID in this checkpoint. Decoder causal mask prevents seeing later target positions; right padding after valid tokens cannot influence earlier valid positions.
+
+## 2. Encoder, decoder and tensor shapes
+
+Expected architecture (public config; inspect actual pinned weights before reporting). B batch, S source, T target, D=512, H=6, d_kv=64, I=H*d_kv=384, F=1024, V=250112. Tokenizer length 250100 is not V. Input IDs and attention mask [B,S], labels/decoder IDs [B,T], encoder hidden [B,S,D], decoder hidden [B,T,D], logits [B,T,V]. Eight layers each in encoder and decoder. Embedding shared between encoder/decoder, output head untied. Source self-attention permits contextualization across real input positions; decoder self-attention is causal; cross-attention uses decoder queries and encoder keys/values.
+
+For self-attention, Q=XWq, K=XWk, V=XWv; Wq,Wk,Wv each D×I (PyTorch weight storage transposed); reshape to [B,H,L,d_kv]. Attention scores [B,H,L,L]. mT5 uses unscaled QK^T with its specific initialization (do not automatically divide by sqrt(d_kv) as in original Transformer), add relative position bias and masks before softmax. Relative position buckets learn head-specific bias, reused across blocks in each stack. Cross attention Q [B,H,T,d_kv], K/V [B,H,S,d_kv], score [B,H,T,S]; output concat [B,T,I] then Wo I×D. Encoder padding mask suppresses pad keys, decoder causal mask suppresses future keys, encoder mask also applies to cross-attention. No fixed sinusoidal absolute position embedding. See versioned modeling_mt5.py `MT5Attention` and `MT5Stack`.
+
+FFN: gated-gelu as configured; two D→F projections, one activated by the actual HF gated-gelu implementation (gelu_new), elementwise product, F→D projection, dropout. Output [B,L,D]. No bias in these dense weights. Residual paths: h_next=h+Dropout(sublayer(norm(h))); pre-normalization, and final stack norm. mT5 layer norm is RMSNorm-style: h_i * w_i / sqrt(mean_j(h_j^2)+epsilon), no subtracting mean, no additive bias; epsilon=1e-6. Relative bias, gating, untied LM head, pre-norm and unscaled scores are key differences from a generic original Transformer diagram.
+
+## 3. Parameter counting and computational costs
+
+Expected count from public config (not a runtime measurement): shared embeddings V*D = 128,057,344; separate LM head same; attention block 4*D*I = 786,432; FFN 3*D*F = 1,572,864. Encoder block two norm vectors: 2*D; decoder block three norm vectors: 3*D plus two attention blocks. Two relative-bias tables 32*H and two final norms D. Total = 2*V*D + 8*(4*D*I+3*D*F+2*D) + 8*(8*D*I+3*D*F+3*D) + 2*32*H + 2*D = 300,176,768. `model.py::describe` counts unique parameters by PyTorch iterator and trainable by requires_grad; `verify` checks full fine-tune. Do not count shared embedding twice, do count untied head. Expect all trainable, pending real verification.
+
+Attention score/value cost per layer O(B*H*S²*d_kv) for encoder, O(B*H*T²*d_kv) for decoder, O(B*H*S*T*d_kv) for cross-attention; projections and FFN add terms linear in sequence length (D*I, D*F). Score memory O(B*H*S²) under standard materialization; implementation/kernel can alter peak memory. Doubling S from 512 to 1024 quadruples encoder score elements and doubles cross score elements at fixed T. LM logits B*T*250112 are large; full fine-tune parameter, gradient and Adam states are large (rough lower bound ~4.8 GB for four FP32 arrays alone; activations, temporaries, allocator overhead extra). I01 evidence: 96.92% train inputs truncated at 512, 67.16% tokens removed; longer context might help or harm, must measure later. Not an input-length study here.
+
+## 4. Backpropagation, optimization, initialization
+
+Chain rule dL/dθ = sum over paths of local derivatives. Decoder loss flows through LM head → decoder FFN and attention → cross-attention K,V → encoder and shared embeddings. Residuals supply identity routes, pre-norm helps conditioning but cannot guarantee gradients never vanish/explode. `inspect_batch` records norms for first encoder/decoder layers, shared and LM head; nonzero encoder gradient is checked. Compare selected gradients before and after clipping; `train_epoch` records global pre-clip norm. Clip scales global gradient by min(1, threshold/(norm+epsilon)); nonfinite gradients raise. FP32 default when BF16 unsupported, BF16 has wider exponent range than FP16 but less mantissa; numerical stability must be empirically tested. FP16 scales loss before backward, unscales before clipping; code fails fast on nonfinite values. No automatic FP16 on T4.
+
+AdamW: m_t=β1*m_(t-1)+(1-β1)g_t, v_t=β2*v_(t-1)+(1-β2)g_t². Bias-corrected mhat=m_t/(1-β1^t), vhat similarly. θ←(1-ηλ)θ−η*mhat/(sqrt(vhat)+epsilon). Decoupled decay differs from adding L2 gradient inside Adam; code excludes 1-D norm parameters and biases from decay. Default AdamW betas/epsilon are PyTorch defaults. Warmup grows LR at first then linear decay across planned optimizer steps. Scheduler steps only on update, not each microbatch. `train.py::make_optimizer`, `make_scheduler`.
+
+Accumulation: nominal effective batch = microbatch * accumulation * device count (single device). Baseline 1*16*1=16. For group with valid token counts n_i and mean CE L_i, correct token-weighted loss L=(Σ n_i L_i)/(Σ n_i). Backward each L_i weighted n_i/Σn_i, then step once; dividing by fixed accumulation count is wrong for unequal token counts or partial final group. Dropout differences can prevent exact numerical equality even when objectives match. Test uses deterministic tiny double to verify equality. Fine-tuning starts from learned mT5 multilingual denoising pretraining weights, not random initialization; randomly initialized tiny model tests mechanics only. Pretraining learns span corruption text-to-text, not supervised Vietnamese headline objective. Fine-tune updates all weights with low starting LR. Inference has no gradient or optimizer; uses generate in eval mode.
+
+## 5. Generalization, validation and inference
+
+Training CE reflects fit on observed data; validation CE is teacher-forced conditional prediction on unseen validation rows; ROUGE measures autoregressive overlap with references. Low CE can coexist with poor ROUGE, and overlap does not guarantee factuality or semantic quality. Macro ROUGE-1/2 use multiset unigram/bigram overlap; ROUGE-L uses longest common subsequence. F1=2*overlap/(n_pred+n_ref); mean across examples. Unicode casefold regex matches TV1 code, not English stemming or accent removal. `metrics.py`; parity test pending. Dropout (model config .1), weight decay, early stopping help control overfit; no optimum assumed. Best checkpoint max validation ROUGE-L, ties retain earlier checkpoint. Overfit32 is only diagnostic: can memorize small train set; high train ROUGE says nothing about generalization. Pilot selects hardware-safe settings on train/validation. Never tune on test. Greedy picks top token per step; beam 3/5 tracks candidate sequences by scores, potentially better global sequences but more cost and not necessarily better accuracy. `generate` receives no reference. Generation max_new_tokens counts new tokens, not decoder start; EOS stops. Timing protocol in `evaluate.py` warmup then synchronized generation-only mean per sample, not single request latency when batch>1. Preserve ID/source for auditing, not features.
+
+## 6. Defense questions (answer direction and code)
+
+1. Why MLE equals cross-entropy here? — one-hot target, factorized conditional log-likelihood, ignored padding. (`train.forward`, `model.inspect_batch`)
+2. Why no explicit softmax before CE? — stable logsumexp; CE expects logits. (`model.inspect_batch`)
+3. What is learned representation? — shared embedding and contextual states, updated during fine-tuning. (`model.load_model`)
+4. What shapes for encoder/decoder and logits? — [B,S,512], [B,T,512], [B,T,250112]. (`model.inspect_batch`)
+5. Why six heads with 64 dims do not equal 512? — attention projects to 384, output projects back to 512. (`model.verify`)
+6. How does self-attention differ from cross-attention? — Q/K/V sources and masks, shapes. (`model.load_model`, HF attention)
+7. Why no standard 1/sqrt(d_kv)? — actual T5 score computation and initialization; inspect source. (`model.verify`, HF attention)
+8. Why RMSNorm not LayerNorm? — no centering, scale by RMS and learned weight; pre-norm. (HF `MT5LayerNorm`)
+9. How does gated FFN differ from plain FFN? — two projections multiplied, one GELU activated. (`model.verify`)
+10. Why tokenizer length differs from model vocab? — extra padded output rows; count actual head. (`tokenizer.load_tokenizer`, `model.describe`)
+11. Why PAD and decoder start share ID? — checkpoint convention; label shift and masks. (`tokenizer.shift_labels`)
+12. What prevents target leakage? — separate encoder/target calls, causal mask, generation without labels. (`tokenizer.Collator`, `train.validate`)
+13. Can loss update encoder when computed at decoder? — cross-attention K/V path, shared embedding. (`model.inspect_batch`)
+14. What do exploding/vanishing gradients look like? — very large/small norms, numerical failures; residual/pre-norm/clipping. (`train.train_epoch`)
+15. Why AdamW instead of plain SGD? — adaptive moments, decoupled weight decay, empirical choice not proof of superiority. (`train.make_optimizer`)
+16. Why token-weighted accumulation? — CE denominator across tokens, variable target lengths and tail window. (`train.train_epoch`, `test_token_weighted_accumulation`)
+17. Why scheduler updates not microbatches? — scheduler counts optimizer updates, preserving planned LR. (`train.make_scheduler`)
+18. What makes resume correct? — optimizer moments, scheduler, RNG, state and same config, boundary epoch. (`train.restore_state`, resume test)
+19. Why validation ROUGE not train CE for selection? — generalization proxy with actual generation; distinct signals. (`train.validate`, `fit`)
+20. Why not English stemming? — Vietnamese marks and punctuation are meaningful; same team tokenizer. (`metrics.UnicodeTokenizer`)
+21. Why keep 512 when most inputs truncate? — agreed starting baseline; tradeoff, defer length study. (`configs/mt5/baseline.yaml`)
+22. Is a tiny test proof of pretrained performance? — no, it only tests plumbing; real checkpoint and real samples pending. (`tests/mt5/test_mt5.py`)
+23. What distinguishes pretraining, fine-tuning, inference? — objective, initialized weights, update/no update. (`model.load_model`, `train.fit`, `inference.HeadlineGenerator`)
+24. How should beam size be chosen? — compare on validation, freeze before final test; cost vs overlap/factuality. (`evaluate.py`)
+
+Sources for architecture: https://huggingface.co/google/mt5-small/blob/main/config.json ; https://huggingface.co/docs/transformers/v4.51.3/en/model_doc/mt5 ; https://github.com/huggingface/transformers/blob/v4.51.3/src/transformers/models/mt5/modeling_mt5.py ; mT5 paper https://arxiv.org/abs/2010.11934. The expected config and calculations are not empirical measurements; compare against `model.json` and inspection outputs after running.
