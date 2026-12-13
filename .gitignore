@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.venv*/
 
 # News full text and derived datasets may be copyrighted.
 data/raw/

@@ -1,0 +1,149 @@
+{
+  "project": "Vietnamese News Headline Generation",
+  "name": "v1.2-30k",
+  "status": "FINAL_FOR_MODELING",
+  "release_date": "2026-12-12",
+  "parent_release": "data/versions/v1_1/release/splits",
+  "selection": "within_existing_splits_stratified_by_source",
+  "seed": 42,
+  "requested_total": 30000,
+  "ratios": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "schema": [
+    "id",
+    "text",
+    "summary",
+    "source"
+  ],
+  "splits": {
+    "train": {
+      "target": 24000,
+      "source_quotas": {
+        "dantri": 7756,
+        "tuoitre": 8313,
+        "vnexpress": 7931
+      },
+      "source_counts": {
+        "dantri": 7756,
+        "tuoitre": 8313,
+        "vnexpress": 7931
+      },
+      "parent_records": 72604,
+      "parent_sha256": "d74460d54fdda14cd75a9a3c785fee43c22f6d45230edfa1c9f955a343972f98",
+      "sha256": "4dc412bb3777264f5cd37a73c83fc842eb394dd3cbc5e3da97a93346edd6c8ef",
+      "records": 24000,
+      "content_words": {
+        "min": 64,
+        "max": 6372,
+        "mean": 714.551125,
+        "median": 640.0,
+        "p95": 1380,
+        "p99": 1943
+      },
+      "title_words": {
+        "min": 2,
+        "max": 30,
+        "mean": 13.898708333333333,
+        "median": 14.0,
+        "p95": 20,
+        "p99": 22
+      }
+    },
+    "validation": {
+      "target": 3000,
+      "source_quotas": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "source_counts": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "parent_records": 9089,
+      "parent_sha256": "6e4fc40c1122e329a4706a94782c420538270ad8d3a138164dc0e2991bfac524",
+      "sha256": "49e3137bb28f985e2f89fc38fc402b4238abe927c302a3ed1aac8ffac728efd3",
+      "records": 3000,
+      "content_words": {
+        "min": 70,
+        "max": 3470,
+        "mean": 709.335,
+        "median": 636.0,
+        "p95": 1428,
+        "p99": 1890
+      },
+      "title_words": {
+        "min": 4,
+        "max": 28,
+        "mean": 13.998,
+        "median": 14.0,
+        "p95": 20,
+        "p99": 23
+      }
+    },
+    "test": {
+      "target": 3000,
+      "source_quotas": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "source_counts": {
+        "dantri": 970,
+        "tuoitre": 1039,
+        "vnexpress": 991
+      },
+      "parent_records": 9089,
+      "parent_sha256": "072cf2a2d8f931c5c4bd3f5c5e0ba5757a7363fc5e2b411d614bec1f1066501d",
+      "sha256": "1f9e888085af5119f767982991eb5daf776599c3fc36a7ca221cd1779a94720f",
+      "records": 3000,
+      "content_words": {
+        "min": 102,
+        "max": 3949,
+        "mean": 717.2946666666667,
+        "median": 640.0,
+        "p95": 1415,
+        "p99": 1992
+      },
+      "title_words": {
+        "min": 3,
+        "max": 27,
+        "mean": 13.898666666666667,
+        "median": 14.0,
+        "p95": 19,
+        "p99": 23
+      }
+    }
+  },
+  "actual_total": 30000,
+  "integrity": {
+    "audit": "PASS",
+    "public_tests_passed": 39,
+    "unique_ids": 30000,
+    "cross_split_ids": 0,
+    "exact_duplicate_content_across_splits": 0,
+    "parent_files_modified": false,
+    "errors": []
+  },
+  "parent": {
+    "version": "v1.1",
+    "records": 90782,
+    "role": "cleaned parent population; not the final modeling dataset"
+  },
+  "split_membership_policy": "parent split boundaries preserved",
+  "source_counts": {
+    "dantri": 9696,
+    "tuoitre": 10391,
+    "vnexpress": 9913
+  },
+  "tokenizer_sha256": "454f671d79bcb0572494a3d629e95e25b0c54f6458ae2879fbd7fdd19ada1587",
+  "publication": {
+    "full_text_committed_to_git": false,
+    "dataset_freeze_performed": false,
+    "model_training_status": "PENDING_FINAL_RUNS"
+  }
+}

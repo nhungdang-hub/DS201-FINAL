@@ -38,7 +38,8 @@ from transformers import (
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from evaluation.evaluate import HF_DATASET, rouge_scores  # noqa: E402  (ROUGE + dataset dùng chung)
 
-CFG = yaml.safe_load(open(Path(__file__).with_name("config.yaml"), encoding="utf-8"))
+CONFIG_PATH = Path(__file__).resolve().parents[2] / "configs/vit5/config.yaml"
+CFG = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
 CFG["dataset"] = HF_DATASET
 
 

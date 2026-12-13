@@ -1,10 +1,10 @@
 # I02–I05 — TV2 mT5-small implementation report
 
-**Disposition: IMPLEMENTED / partially TESTED / PENDING acceptance.** 2026-12-13. No real pretrained training was performed. The ZIP is a source overlay, not a clone or a dataset release.
+This report records the original implementation on 2026-12-13. The team completed the source code and part of the offline checks. That run did not train the pretrained model. See the [current run guide](Handoff.md) for setup and commands.
 
 ## Repository audit
 
-Read via authorized GitHub read-only connector at commit `3e9e4cef73969a38625b611556fb7c6c168e6b93` (`nhungdang-hub/DS201-FINAL`). Direct git network access in the runtime failed (DNS). The following root and I01 files were inspected: README.md, PLAN_TV1.md, requirements.txt, .gitignore, release_report.json, dataset_30k_manifest.json, models/mt5/data.py, tests/mt5/test_data.py, reports/mt5/{dataset_stats.json,validation.json,I01_Handoff.md}. TV1 implementation report, metrics.py, train.py, evaluate.py, model.py, baseline.yaml and test_seq2seq.py were inspected (some long files were reviewed in excerpts; directory-wide exhaustive audit not completed). `models/mt5/__init__.py` returned 404 at that commit, so the overlay adds it. Verify no collision with later commits before extraction. No repository mutation, commit, push or branch. No changes to shared requirements, I01 or TV1/TV3. The I01 handoff still mentions pending integration and old gitignore, but the pinned validation.json records PASS and current .gitignore excludes outputs/checkpoints (not models). No independent dataset rerun in this runtime.
+The review used [commit 3e9e4ce](https://github.com/nhungdang-hub/DS201-FINAL/tree/3e9e4cef73969a38625b611556fb7c6c168e6b93). Direct Git access failed due to DNS issues. The review covered the project documentation, dependencies, release reports, I01 loader, tests and reports, and selected TV1 modules and tests. The [recorded I01 validation](validation.json) passed. The reviewer did not independently rerun the dataset audit in that environment.
 
 ## I02 — Environment
 
@@ -47,8 +47,8 @@ Passed: separate input/target & padding & EOS using fake tokenizer; Unicode ROUG
 - configs/mt5/{baseline,smoke,overfit32,pilot}.yaml — start configs.
 - tests/mt5/test_mt5.py — offline plus dependency-gated tests; no existing test_data.py overwrite.
 - notebooks/train_mt5.ipynb — orchestration, no copied training logic.
-- PLAN_TV2.md, requirements-mt5.txt; reports/mt5/{IMPLEMENTATION_REPORT,STUDY_NOTES,Handoff}.md.
+- [TV2 plan](../../README.md), [requirements](../../requirements/mt5.txt), reports/mt5/{IMPLEMENTATION_REPORT,STUDY_NOTES,Handoff}.md.
 
 ## Remaining acceptance gates
 
-Extract on clean pinned checkout; run `git status --short` and verify protected files unchanged. Install pinned stack, run all 18 expected tests (8 I01 + 10 new, no skips expected with dependencies), run real model inspection and smoke/overfit/pilot, confirm group metric and checkpoint restore on actual GPU. Full run manual only. See Handoff for commands. No final acceptance implied by source completion.
+Run the 18 mT5 tests (8 I01 and 10 model tests) with the pinned dependencies. Verify model inspection, smoke, overfit, pilot, metric parity and checkpoint restore on the target GPU before full training. See the [run guide](Handoff.md) for commands.

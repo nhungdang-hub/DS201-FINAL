@@ -24,7 +24,7 @@ those isolated directories and leaves the shared release and existing pipelines 
 
 ## Dataset validation — TESTED
 
-- Validation report: `reports/seq2seq_gru/dataset_validation_30k.json`.
+- Validation report: [Dataset audit and release metadata](../dataset/v1.2-30k.json).
 - Missing/empty fields: 0; duplicate IDs: 0; exact duplicate content across splits: 0.
 - Source counts:
   - train: dantri 7,756; tuoitre 8,313; vnexpress 7,931.
@@ -103,13 +103,13 @@ The high 512-token truncation rate is a documented limitation of the starting co
 
 ## Files created
 
-- `PLAN_TV1.md`, `requirements.txt`.
+- [TV1 plan and commands](../../README.md), `requirements.txt`.
 - `models/seq2seq_gru/`: tokenizer, dataset, encoder, decoder, attention, model, training,
   inference, evaluation, metrics, audit, aggregation and utilities.
 - `configs/seq2seq_gru/`: baseline, attention, smoke, overfit, pilot and A1–A5 experiment configs.
 - `tests/seq2seq_gru/test_seq2seq.py`.
 - `notebooks/train_seq2seq_gru.ipynb`.
-- `reports/seq2seq_gru/dataset_validation_30k.json` and this report.
+- [Dataset audit and release metadata](../dataset/v1.2-30k.json) and this report.
 - Real local outputs under `outputs/seq2seq_gru/` for tokenizer, smoke and overfit runs.
 
 ## Files modified
