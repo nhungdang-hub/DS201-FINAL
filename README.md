@@ -20,6 +20,9 @@ Dùng Python 3.11 trở lên. Chạy các lệnh PowerShell từ thư mục gố
 | Thêm mT5 | `python -m pip install -r requirements/mt5.txt` | `python -m pytest tests -q -rs` |
 
 Mỗi dòng đã bao gồm gói của dòng trước. Nên tạo môi trường riêng cho mT5 vì [tệp cài đặt](requirements/mt5.txt) cố định phiên bản Transformers và một số thư viện liên quan. Nếu dùng GPU, cài bản PyTorch phù hợp với máy trước, sau đó kiểm tra bằng `python -m pip check`.
+**Lưu ý môi trường mT5:** Pipeline Kaggle Offline sử dụng một số cơ chế lưu checkpoint và khóa file dành cho Linux (`fcntl`, `os.O_DIRECTORY`). Khi kiểm thử trên Windows, khuyến nghị sử dụng Ubuntu WSL 2 với Python 3.12 và dependencies trong `requirements/mt5.txt`.
+
+Kết quả kiểm định ngày 14/12/2026: 111/111 regression tests PASS trên Ubuntu WSL 2 (CPU), không có failed hoặc skipped tests. Các script revised chưa được kiểm thử lại end-to-end trên GPU.
 
 ## Dữ liệu dùng cho thí nghiệm
 
