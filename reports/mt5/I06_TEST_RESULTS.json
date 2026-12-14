@@ -1,0 +1,765 @@
+{
+  "date": "2026-12-13",
+  "status": "IMPLEMENTED / PARTIALLY TESTED",
+  "base_commit": "b91ee0846f06ed6fb2efbd3577e42760f9baa0b0",
+  "i01_commit": "3e9e4cef73969a38625b611556fb7c6c168e6b93",
+  "i02_i05_overlay": {
+    "entries": 19,
+    "exact_matches": 19
+  },
+  "environment": {
+    "work": {
+      "abi": "cp313",
+      "glibc": "2.41",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.13.18 (main, Dec  1 2026, 15:54:21) [Clang 23.1.3 ]"
+    },
+    "torch_before": {
+      "available": false,
+      "cuda": null,
+      "torch": "2.11.0+cpu",
+      "torch_file": "/tmp/i06py313/lib/python3.13/site-packages/torch/__init__.py"
+    },
+    "torch_after": {
+      "available": false,
+      "cuda": null,
+      "torch": "2.11.0+cpu",
+      "torch_file": "/tmp/i06py313/lib/python3.13/site-packages/torch/__init__.py"
+    },
+    "actual_import_versions": {
+      "absl-py": "2.5.1",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "attrs": "26.1.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "3.6.0",
+      "defusedxml": "0.7.1",
+      "dill": "0.3.8",
+      "filelock": "4.5.2",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2025.3.0",
+      "hf-xet": "1.8.2",
+      "huggingface-hub": "0.36.2",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "multidict": "7.2.1",
+      "multiprocess": "0.70.16",
+      "networkx": "3.7",
+      "nltk": "3.10.4",
+      "numpy": "2.1.3",
+      "packaging": "26.4",
+      "pandas": "2.2.3",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "propcache": "0.5.4",
+      "protobuf": "6.33.6",
+      "pyarrow": "23.0.1",
+      "pygments": "2.21.0",
+      "pyparsing": "3.3.3",
+      "pytest": "8.4.2",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "pyyaml": "6.0.4",
+      "regex": "2026.12.10",
+      "requests": "2.34.2",
+      "rouge-score": "0.1.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "setuptools": "81.0.0",
+      "six": "1.17.0",
+      "sympy": "1.14.0",
+      "tokenizers": "0.21.4",
+      "tqdm": "4.70.1",
+      "transformers": "4.51.3",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "xxhash": "4.1.0",
+      "yarl": "1.25.1"
+    },
+    "pip_check": "PASS",
+    "kaggle_target_user_snapshot": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "RTX PRO 6000 Blackwell Server Edition",
+      "driver": "580.178.04",
+      "bf16": true,
+      "vram_gib": 94.97,
+      "free_working_gib": 19.5
+    },
+    "rcc_revision": {
+      "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "glibc": "2.41",
+      "packages": {
+        "datasets": "3.6.0",
+        "transformers": "4.51.3",
+        "sentencepiece": "0.2.3",
+        "protobuf": "6.33.6",
+        "huggingface-hub": "0.36.2",
+        "tokenizers": "0.21.4",
+        "pytest": "8.4.2",
+        "pyarrow": "23.0.1"
+      },
+      "torch": "2.11.0+cpu",
+      "cuda": null,
+      "gpu_available": false,
+      "network_probe_errno": 101,
+      "pip_check": "PASS"
+    }
+  },
+  "network_evidence": {
+    "scope": "Network namespace for final pytest and model probes; HF/PIP offline and separate local cache",
+    "observed_probe": "TCP connect_ex to public address returned 101 (ENETUNREACH)",
+    "rcc_revision": "Linux network namespace, TCP public connect returned ENETUNREACH (101) and CUDA was hidden. Isolated Hugging Face caches and offline flags were used for pytest and the local model probe."
+  },
+  "regression": {
+    "command": "unshare -Urn env HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 PIP_NO_INDEX=1 HF_HOME=<fresh-cache> XDG_CACHE_HOME=<fresh-cache> PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 <work-venv>/bin/python -m pytest tests/mt5 -vv -rs -p no:cacheprovider --junitxml <evidence>/pytest.xml",
+    "scope": "Work CPU FP32 with CUDA unavailable. 18 I01–I05 tests and 11 I06 cases. One new case mocks CUDA to verify BF16 argument propagation. No CUDA tensor operation was run.",
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "seconds": 7.36,
+    "cases": [
+      {
+        "name": "tests.mt5.test_data::test_clean_data",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.001
+      },
+      {
+        "name": "tests.mt5.test_data::test_normalized_duplicate",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.mt5.test_data::test_duplicate_ids_and_articles",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.mt5.test_data::test_cross_split_id",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.mt5.test_data::test_invalid_values_schema_and_source",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.mt5.test_data::test_title_match_is_review_not_deletion",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.mt5.test_data::test_wrong_split_and_count",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.mt5.test_data::test_length_stats",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.mt5.test_mt5::test_collation_leakage_and_shift",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.001
+      },
+      {
+        "name": "tests.mt5.test_mt5::test_unicode_rouge",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.mt5.test_mt5::test_rouge_parity_library",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.144
+      },
+      {
+        "name": "tests.mt5.test_mt5::test_token_weighted_accumulation",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.668
+      },
+      {
+        "name": "tests.mt5.test_mt5::test_checkpoint_rng_optimizer_scheduler",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.01
+      },
+      {
+        "name": "tests.mt5.test_mt5::test_fit_artifacts_and_epoch_resume",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 2.461
+      },
+      {
+        "name": "tests.mt5.test_mt5::test_subset_config_precision",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.002
+      },
+      {
+        "name": "tests.mt5.test_mt5::test_official_tiny_mt5",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.872
+      },
+      {
+        "name": "tests.mt5.test_mt5::test_nonfinite_loss_stops",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.001
+      },
+      {
+        "name": "tests.mt5.test_mt5::test_inference_batch_timing",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.002
+      },
+      {
+        "name": "tests.mt5.test_offline::test_i01_online_loader_identity",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.329
+      },
+      {
+        "name": "tests.mt5.test_offline::test_dataset_roundtrip_no_network",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.03
+      },
+      {
+        "name": "tests.mt5.test_offline::test_local_model_missing_assets_fail_fast",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.007
+      },
+      {
+        "name": "tests.mt5.test_offline::test_inspect_passes_precision_to_batch_probe[cpu-fp32]",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.003
+      },
+      {
+        "name": "tests.mt5.test_offline::test_inspect_passes_precision_to_batch_probe[mocked-cuda-bf16]",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.003
+      },
+      {
+        "name": "tests.mt5.test_offline::test_manifest_detects_missing_and_mutated_files",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.006
+      },
+      {
+        "name": "tests.mt5.test_offline::test_preflight_and_failed_atomic_save_preserve_checkpoint",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.001
+      },
+      {
+        "name": "tests.mt5.test_offline::test_resume_across_directories_matches_uninterrupted",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.725
+      },
+      {
+        "name": "tests.mt5.test_offline::test_recover_interrupted_best_promotion",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.411
+      },
+      {
+        "name": "tests.mt5.test_offline::test_cleanup_requires_independent_verified_copy",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.17
+      },
+      {
+        "name": "tests.mt5.test_offline::test_kaggle_config_invariants",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 0.008
+      }
+    ],
+    "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0 -- /workspace/scratch/bdb3f4a394d2/.i06/rcc/venv/bin/python\nrootdir: /workspace/scratch/bdb3f4a394d2/repo\ncollecting ... collected 29 items\n\ntests/mt5/test_data.py::test_clean_data PASSED                           [  3%]\ntests/mt5/test_data.py::test_normalized_duplicate PASSED                 [  6%]\ntests/mt5/test_data.py::test_duplicate_ids_and_articles PASSED           [ 10%]\ntests/mt5/test_data.py::test_cross_split_id PASSED                       [ 13%]\ntests/mt5/test_data.py::test_invalid_values_schema_and_source PASSED     [ 17%]\ntests/mt5/test_data.py::test_title_match_is_review_not_deletion PASSED   [ 20%]\ntests/mt5/test_data.py::test_wrong_split_and_count PASSED                [ 24%]\ntests/mt5/test_data.py::test_length_stats PASSED                         [ 27%]\ntests/mt5/test_mt5.py::test_collation_leakage_and_shift PASSED           [ 31%]\ntests/mt5/test_mt5.py::test_unicode_rouge PASSED                         [ 34%]\ntests/mt5/test_mt5.py::test_rouge_parity_library PASSED                  [ 37%]\ntests/mt5/test_mt5.py::test_token_weighted_accumulation PASSED           [ 41%]\ntests/mt5/test_mt5.py::test_checkpoint_rng_optimizer_scheduler PASSED    [ 44%]\ntests/mt5/test_mt5.py::test_fit_artifacts_and_epoch_resume PASSED        [ 48%]\ntests/mt5/test_mt5.py::test_subset_config_precision PASSED               [ 51%]\ntests/mt5/test_mt5.py::test_official_tiny_mt5 PASSED                     [ 55%]\ntests/mt5/test_mt5.py::test_nonfinite_loss_stops PASSED                  [ 58%]\ntests/mt5/test_mt5.py::test_inference_batch_timing PASSED                [ 62%]\ntests/mt5/test_offline.py::test_i01_online_loader_identity PASSED        [ 65%]\ntests/mt5/test_offline.py::test_dataset_roundtrip_no_network PASSED      [ 68%]\ntests/mt5/test_offline.py::test_local_model_missing_assets_fail_fast PASSED [ 72%]\ntests/mt5/test_offline.py::test_inspect_passes_precision_to_batch_probe[cpu-fp32] PASSED [ 75%]\ntests/mt5/test_offline.py::test_inspect_passes_precision_to_batch_probe[mocked-cuda-bf16] PASSED [ 79%]\ntests/mt5/test_offline.py::test_manifest_detects_missing_and_mutated_files PASSED [ 82%]\ntests/mt5/test_offline.py::test_preflight_and_failed_atomic_save_preserve_checkpoint PASSED [ 86%]\ntests/mt5/test_offline.py::test_resume_across_directories_matches_uninterrupted PASSED [ 89%]\ntests/mt5/test_offline.py::test_recover_interrupted_best_promotion PASSED [ 93%]\ntests/mt5/test_offline.py::test_cleanup_requires_independent_verified_copy PASSED [ 96%]\ntests/mt5/test_offline.py::test_kaggle_config_invariants PASSED          [100%]\n\n--- generated xml file: /workspace/scratch/bdb3f4a394d2/.i06/rcc/pytest.xml ----\n============================== 29 passed in 7.36s ==============================\n",
+    "clean_overlay_stdout": ".............................                                            [100%]\n29 passed in 6.71s\n",
+    "clean_overlay_seconds": 6.71
+  },
+  "static_checks": {
+    "status": "PASS",
+    "python_compileall": true,
+    "both_notebook_schemas_valid": true,
+    "all_cells_parse": true,
+    "argv_help": [
+      "train",
+      "evaluate",
+      "inference",
+      "kaggle",
+      "kaggle_environment.py"
+    ],
+    "git_diff_check": "PASS",
+    "protected_sources_diff_empty": true
+  },
+  "resources": {
+    "dataset_audit": {
+      "errors": [],
+      "overlaps": {
+        "train:test": {
+          "articles": 0,
+          "ids": 0
+        },
+        "train:validation": {
+          "articles": 0,
+          "ids": 0
+        },
+        "validation:test": {
+          "articles": 0,
+          "ids": 0
+        }
+      },
+      "splits": {
+        "test": {
+          "declared_schema_ok": true,
+          "duplicate_articles": 0,
+          "duplicate_ids": 0,
+          "first_line_title_matches": 0,
+          "invalid_values": {
+            "id": 0,
+            "source": 0,
+            "summary": 0,
+            "text": 0
+          },
+          "rows": 3000,
+          "schema_errors": 0,
+          "source_counts": {
+            "dantri": 970,
+            "tuoitre": 1039,
+            "vnexpress": 991
+          },
+          "unexpected_sources": [],
+          "whitespace_lengths": {
+            "summary": {
+              "max": 27,
+              "mean": 13.9,
+              "median": 14.0,
+              "min": 3,
+              "p90": 18.0,
+              "p95": 19.0,
+              "p99": 23.0
+            },
+            "text": {
+              "max": 3949,
+              "mean": 717.29,
+              "median": 640.0,
+              "min": 102,
+              "p90": 1162.3,
+              "p95": 1415.05,
+              "p99": 1992.21
+            }
+          }
+        },
+        "train": {
+          "declared_schema_ok": true,
+          "duplicate_articles": 0,
+          "duplicate_ids": 0,
+          "first_line_title_matches": 0,
+          "invalid_values": {
+            "id": 0,
+            "source": 0,
+            "summary": 0,
+            "text": 0
+          },
+          "rows": 24000,
+          "schema_errors": 0,
+          "source_counts": {
+            "dantri": 7756,
+            "tuoitre": 8313,
+            "vnexpress": 7931
+          },
+          "unexpected_sources": [],
+          "whitespace_lengths": {
+            "summary": {
+              "max": 30,
+              "mean": 13.9,
+              "median": 14.0,
+              "min": 2,
+              "p90": 18.0,
+              "p95": 20.0,
+              "p99": 22.0
+            },
+            "text": {
+              "max": 6372,
+              "mean": 714.55,
+              "median": 640.0,
+              "min": 64,
+              "p90": 1181.0,
+              "p95": 1380.0,
+              "p99": 1943.0
+            }
+          }
+        },
+        "validation": {
+          "declared_schema_ok": true,
+          "duplicate_articles": 0,
+          "duplicate_ids": 0,
+          "first_line_title_matches": 0,
+          "invalid_values": {
+            "id": 0,
+            "source": 0,
+            "summary": 0,
+            "text": 0
+          },
+          "rows": 3000,
+          "schema_errors": 0,
+          "source_counts": {
+            "dantri": 970,
+            "tuoitre": 1039,
+            "vnexpress": 991
+          },
+          "unexpected_sources": [],
+          "whitespace_lengths": {
+            "summary": {
+              "max": 28,
+              "mean": 14.0,
+              "median": 14.0,
+              "min": 4,
+              "p90": 18.0,
+              "p95": 20.0,
+              "p99": 23.0
+            },
+            "text": {
+              "max": 3470,
+              "mean": 709.34,
+              "median": 636.0,
+              "min": 70,
+              "p90": 1166.0,
+              "p95": 1428.0,
+              "p99": 1890.09
+            }
+          }
+        }
+      },
+      "status": "PASS",
+      "warnings": []
+    },
+    "dataset_identity": {
+      "id": "hnhung/DS201",
+      "release": "v1.2-30k",
+      "revision": "f893f4ada30aae3c915e07a8330ed96ab06e0848",
+      "splits": {
+        "test": {
+          "content_sha256": "bfd2799ac8f0f887e1d1a408d399d0d400dc25e15a87d67ed5c979c6817808ba",
+          "id_order_sha256": "effd4a65aa05fa13331df27e316ce033a08228fb68f06d3bc9b20acba1a96f6b",
+          "rows": 3000,
+          "sources": {
+            "dantri": 970,
+            "tuoitre": 1039,
+            "vnexpress": 991
+          }
+        },
+        "train": {
+          "content_sha256": "5ffa1efb5cd9deb7836e53f5ca13144c37db79d2bfc3b4cde1b38a703a40da29",
+          "id_order_sha256": "74dd5afadff13308b2aa44e24489a049ca1a3534bf36de6efbfadc63445d9855",
+          "rows": 24000,
+          "sources": {
+            "dantri": 7756,
+            "tuoitre": 8313,
+            "vnexpress": 7931
+          }
+        },
+        "validation": {
+          "content_sha256": "d9d24998abb4ed79a38a625ab7036580d39ac2dd74f36bc0b2ad8e30c2f3d868",
+          "id_order_sha256": "227fc442f50ec942440088a3dd6a6de32586134c830b03aba3e3eaa2dead628c",
+          "rows": 3000,
+          "sources": {
+            "dantri": 970,
+            "tuoitre": 1039,
+            "vnexpress": 991
+          }
+        }
+      }
+    },
+    "model_revision": {
+      "id": "google/mt5-small",
+      "revision": "73fb5dbe4756edadc8fbe8c769b0a109493acf7a"
+    },
+    "model_files": {
+      "model/config.json": {
+        "bytes": 553,
+        "sha256": "b25aaf4603a85d703b28eec4e72ca8c768fca30d987b4a544f4f1d158ae4e1b5"
+      },
+      "model/generation_config.json": {
+        "bytes": 147,
+        "sha256": "f5a1c7e2be8092018d8835128987edf0111637dd98e90599cc80310fef75d95a"
+      },
+      "model/pytorch_model.bin": {
+        "bytes": 1200794589,
+        "sha256": "9daa76f0231b96162833ebfee26e886a781b72e0d95ad1a1826b9147a74a939a"
+      },
+      "model/special_tokens_map.json": {
+        "bytes": 99,
+        "sha256": "cc79702b15102ce1ade7ad5968a83dcedf00ab8a35f9f37867ca00263f7361f1"
+      },
+      "model/spiece.model": {
+        "bytes": 4309802,
+        "sha256": "ef78f86560d809067d12bac6c09f19a462cb3af3f54d2b8acbba26e1433125d6"
+      },
+      "model/tokenizer_config.json": {
+        "bytes": 82,
+        "sha256": "cc95393d0bb13f2334252ff1869aff6ff15195455b85e214f2f6d1c18237bbfa"
+      }
+    },
+    "scope_payload_bytes": {
+      "source": 116247,
+      "dataset": 133108930,
+      "model": 1205105272,
+      "wheelhouse": 145700637
+    },
+    "manifest_payload_bytes": 1484035200,
+    "manifest_files": 112,
+    "top_sha256": "d04906f03aaced982f7d91cabfa398d4729118262950c4d7fd280b976291a1de",
+    "locked_wheel_count": 62,
+    "wheel_file_bytes": 145621842,
+    "lock_resolution_no_network": true
+  },
+  "work_pretrained": {
+    "status": "PASS",
+    "scope": "RCC revision. Pinned model loaded locally and exercised on one real train row in CPU FP32.",
+    "command": "unshare -Urn env HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 PIP_NO_INDEX=1 HF_HOME=<fresh-cache> XDG_CACHE_HOME=<fresh-cache> PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 <work-venv>/bin/python -m models.mt5.kaggle inspect <bundle> <evidence>/pretrained.json --backward",
+    "evidence": {
+      "dataset": {
+        "id": "hnhung/DS201",
+        "release": "v1.2-30k",
+        "revision": "f893f4ada30aae3c915e07a8330ed96ab06e0848",
+        "splits": {
+          "test": {
+            "content_sha256": "bfd2799ac8f0f887e1d1a408d399d0d400dc25e15a87d67ed5c979c6817808ba",
+            "id_order_sha256": "effd4a65aa05fa13331df27e316ce033a08228fb68f06d3bc9b20acba1a96f6b",
+            "rows": 3000,
+            "sources": {
+              "dantri": 970,
+              "tuoitre": 1039,
+              "vnexpress": 991
+            }
+          },
+          "train": {
+            "content_sha256": "5ffa1efb5cd9deb7836e53f5ca13144c37db79d2bfc3b4cde1b38a703a40da29",
+            "id_order_sha256": "74dd5afadff13308b2aa44e24489a049ca1a3534bf36de6efbfadc63445d9855",
+            "rows": 24000,
+            "sources": {
+              "dantri": 7756,
+              "tuoitre": 8313,
+              "vnexpress": 7931
+            }
+          },
+          "validation": {
+            "content_sha256": "d9d24998abb4ed79a38a625ab7036580d39ac2dd74f36bc0b2ad8e30c2f3d868",
+            "id_order_sha256": "227fc442f50ec942440088a3dd6a6de32586134c830b03aba3e3eaa2dead628c",
+            "rows": 3000,
+            "sources": {
+              "dantri": 970,
+              "tuoitre": 1039,
+              "vnexpress": 991
+            }
+          }
+        }
+      },
+      "model_identity": {
+        "id": "google/mt5-small",
+        "revision": "73fb5dbe4756edadc8fbe8c769b0a109493acf7a"
+      },
+      "model": {
+        "config": {
+          "vocab_size": 250112,
+          "d_model": 512,
+          "d_kv": 64,
+          "d_ff": 1024,
+          "num_layers": 8,
+          "num_decoder_layers": 8,
+          "num_heads": 6,
+          "feed_forward_proj": "gated-gelu",
+          "tie_word_embeddings": false,
+          "dropout_rate": 0.1,
+          "layer_norm_epsilon": 1e-06,
+          "pad_token_id": 0,
+          "eos_token_id": 1,
+          "decoder_start_token_id": 0,
+          "relative_attention_num_buckets": 32
+        },
+        "total_parameters": 300176768,
+        "trainable_parameters": 300176768,
+        "tokenizer": {
+          "class_name": "T5Tokenizer",
+          "legacy": true,
+          "is_fast": false,
+          "length": 250100,
+          "pad": 0,
+          "eos": 1,
+          "unk": 2
+        }
+      },
+      "mode": "fp32",
+      "train_row_probe": {
+        "source": [
+          1,
+          512
+        ],
+        "labels": [
+          1,
+          32
+        ],
+        "decoder_inputs": [
+          1,
+          32
+        ],
+        "encoder": [
+          1,
+          512,
+          512
+        ],
+        "decoder": [
+          1,
+          32,
+          512
+        ],
+        "logits": [
+          1,
+          32,
+          250112
+        ],
+        "loss": 19.161975860595703,
+        "gradient_norms": {
+          "shared.weight": 27.822978973388672,
+          "encoder.block.0.layer.0.SelfAttention.q.weight": 1799.9273681640625,
+          "encoder.block.0.layer.0.SelfAttention.k.weight": 240.5276641845703,
+          "encoder.block.0.layer.0.SelfAttention.v.weight": 475.3598937988281,
+          "encoder.block.0.layer.0.SelfAttention.o.weight": 301.01055908203125,
+          "encoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight": 130.1959686279297,
+          "encoder.block.0.layer.0.layer_norm.weight": 2379.44189453125,
+          "encoder.block.0.layer.1.DenseReluDense.wi_0.weight": 413.1563415527344,
+          "encoder.block.0.layer.1.DenseReluDense.wi_1.weight": 355.1783752441406,
+          "encoder.block.0.layer.1.DenseReluDense.wo.weight": 546.9108276367188,
+          "encoder.block.0.layer.1.layer_norm.weight": 1404.120849609375,
+          "decoder.block.0.layer.0.SelfAttention.q.weight": 2204.11328125,
+          "decoder.block.0.layer.0.SelfAttention.k.weight": 225.26206970214844,
+          "decoder.block.0.layer.0.SelfAttention.v.weight": 314.3312072753906,
+          "decoder.block.0.layer.0.SelfAttention.o.weight": 172.72731018066406,
+          "decoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight": 51.31816482543945,
+          "decoder.block.0.layer.0.layer_norm.weight": 287.94659423828125,
+          "decoder.block.0.layer.1.EncDecAttention.q.weight": 1188.3453369140625,
+          "decoder.block.0.layer.1.EncDecAttention.k.weight": 134.75352478027344,
+          "decoder.block.0.layer.1.EncDecAttention.v.weight": 202.19801330566406,
+          "decoder.block.0.layer.1.EncDecAttention.o.weight": 180.27838134765625,
+          "decoder.block.0.layer.1.layer_norm.weight": 462.7467956542969,
+          "decoder.block.0.layer.2.DenseReluDense.wi_0.weight": 212.3647003173828,
+          "decoder.block.0.layer.2.DenseReluDense.wi_1.weight": 267.75146484375,
+          "decoder.block.0.layer.2.DenseReluDense.wo.weight": 552.8348388671875,
+          "decoder.block.0.layer.2.layer_norm.weight": 627.9005737304688,
+          "lm_head.weight": 7.802399158477783
+        },
+        "logits_dtype": "torch.float32",
+        "generated_ids": [
+          [
+            0,
+            250099,
+            259,
+            270,
+            2291,
+            1
+          ]
+        ]
+      }
+    },
+    "model_only_serialization": {
+      "bytes": 1200793923,
+      "scope": "actual pinned model; model-only serialization dry run, no training",
+      "seconds": 1.767494643999953
+    }
+  },
+  "work_cpu_smoke": {
+    "status": "BLOCKED",
+    "scope": "4 pinned train, 2 validation; first epoch; FP32; opted-in CPU diagnostic from the original I06 delivery; not rerun in the RCC precision revision",
+    "command": "<venv>/bin/python -m models.mt5.train --config <smoke-cpu.yaml> --offline-input <bundle> --output-dir <smoke> --stop-after-epoch 1",
+    "failure_reason": "Process terminated with SIGKILL in Work after run.json and before checkpoint/history; system kill cause unavailable.",
+    "checkpoint_written": false,
+    "completed_epoch": null,
+    "confirmed_optimizer_updates": null,
+    "stdout_tail": [
+      "    execute('-m','models.mt5.train',*options,'--output-dir',first,'--stop-after-epoch',1)",
+      "    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/workspace/scratch/bdb3f4a394d2/repo/../.i06/work-offline.py\", line 15, in execute",
+      "    subprocess.run([python,*map(str,args)], cwd=source, env=env, check=True)",
+      "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/home/agent/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py\", line 578, in run",
+      "    raise CalledProcessError(retcode, process.args,",
+      "                             output=stdout, stderr=stderr)",
+      "subprocess.CalledProcessError: Command '['/tmp/i06isolated/venv/bin/python', '-m', 'models.mt5.train', '--offline-input', '/workspace/scratch/bdb3f4a394d2/.i06/bundle', '--config', '/workspace/scratch/bdb3f4a394d2/.i06/smoke-cpu.yaml', '--output-dir', '/workspace/scratch/bdb3f4a394d2/.i06/runs/smoke', '--stop-after-epoch', '1']' died with <Signals.SIGKILL: 9>."
+    ]
+  },
+  "pending": [
+    "Kaggle CPU preparation and mounting the produced private Saved Version as Input",
+    "Kaggle GPU ABI/import verification, bridge CUDA closure, actual BF16 matmul and pretrained forward/backward",
+    "RTX PRO 6000 smoke, measured checkpoint sizes including last, batch benchmark and VRAM",
+    "Overfit32, pilot and true training resume from prior Saved Version",
+    "Validation decoding comparisons, real quota estimate and competition-specific output/session limits",
+    "Full training manual only and final test after RCC model-selection freeze"
+  ],
+  "rcc_revision": {
+    "fix": "inspect() forwards the selected precision as mode=mode to inspect_batch().",
+    "before_fix": {
+      "command": "unshare -Urn env HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 PIP_NO_INDEX=1 HF_HOME=<fresh-cache> XDG_CACHE_HOME=<fresh-cache> PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 <work-venv>/bin/python -m pytest tests/mt5/test_offline.py -k passes_precision -vv -p no:cacheprovider",
+      "scope": "Actual old production code with the new regression test present, run on CPU.",
+      "expected_failures": 2,
+      "failure_reason": "The inspect_batch call was missing the mode keyword.",
+      "evidence": [
+        "FAILED tests/mt5/test_offline.py::test_inspect_passes_precision_to_batch_probe[cpu-fp32] - AssertionError: assert {} == {'mode': 'fp32'}",
+        "FAILED tests/mt5/test_offline.py::test_inspect_passes_precision_to_batch_probe[mocked-cuda-bf16] - AssertionError: assert {} == {'mode': 'bf16'}"
+      ]
+    },
+    "after_fix": {
+      "cpu_fp32_propagation": "PASS",
+      "mocked_cuda_bf16_propagation": "PASS",
+      "real_model_cpu_fp32": "PASS",
+      "real_cuda_bf16": "NOT_RUN",
+      "reason": "Work provided a CPU-only runtime."
+    },
+    "preparation_overlay": {
+      "status": "PASS",
+      "head_before": "b91ee0846f06ed6fb2efbd3577e42760f9baa0b0",
+      "head_after": "b91ee0846f06ed6fb2efbd3577e42760f9baa0b0",
+      "scope": "Executed the Source cell of the preparation notebook from a clean detached base checkout. The patched source and regression were staged while the overlay was uncommitted.",
+      "stdout": "Verified HEAD b91ee0846f06ed6fb2efbd3577e42760f9baa0b0\nPASS: notebook Source cell applied overlay and staged patched source while HEAD stayed b91ee0846f06ed6fb2efbd3577e42760f9baa0b0\n"
+    },
+    "full_training": "NOT_RUN"
+  }
+}

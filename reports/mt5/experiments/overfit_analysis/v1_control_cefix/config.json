@@ -1,0 +1,34 @@
+{
+  "data": {
+    "dataset_id": "hnhung/DS201",
+    "max_source_length": 512,
+    "max_target_length": 64,
+    "memorization": true,
+    "revision": "f893f4ada30aae3c915e07a8330ed96ab06e0848",
+    "train_samples": 32,
+    "validation_samples": null
+  },
+  "generation": {
+    "length_penalty": 1.0,
+    "max_new_tokens": 64,
+    "num_beams": 1
+  },
+  "model": {
+    "id": "google/mt5-small",
+    "revision": "73fb5dbe4756edadc8fbe8c769b0a109493acf7a"
+  },
+  "seed": 42,
+  "training": {
+    "batch_size": 4,
+    "device": "cuda",
+    "early_stopping_patience": 30,
+    "eval_batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "gradient_clip": 1.0,
+    "learning_rate": 5e-05,
+    "max_epochs": 30,
+    "precision": "bf16",
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "selected": "length_768_seed_42",
+  "selection_basis": "seed 42 top two paired bootstrap contains zero; 768 lower cost; three-seed analysis supplementary",
+  "checkpoint_sha256": "e2c3fdd92babab6c26bfbf7445f7b19af5a53bdcea1e2f25424150dd9741d2df",
+  "export_zip_sha256_reported_by_user": "467c349cfe30f38194978642d08487f25da54f22a1f0e3652eb304cbf404f8f1",
+  "export_verification": "user reported 8/8 identical token IDs and predictions, not independently inspected weights",
+  "factual_review": "AI review of 40 articles; human verification pending",
+  "test_evaluated": false,
+  "shared_input_benchmark": {
+    "status": "PASS (artifact verification)",
+    "summary": "benchmark_summary.json",
+    "verification": "analysis/I30_verification.json",
+    "stored_predictions_matches": 520,
+    "hardware_matches_tv1": false,
+    "timing_scope_tv1_exact_match": false
+  }
+}

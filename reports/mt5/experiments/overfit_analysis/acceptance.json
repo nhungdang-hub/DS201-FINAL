@@ -1,0 +1,18 @@
+{
+  "task": "I06-F01",
+  "status": "PASS",
+  "selected_run": "v4_lr3e4_long",
+  "train_samples": 32,
+  "learning_rate": 0.0003,
+  "epochs": 120,
+  "optimizer_updates": 960,
+  "best_rougeL": 0.9277189688832511,
+  "final_rougeL": 0.9039919430918072,
+  "final_ce": 0.0320083617486737,
+  "final_token_accuracy": 0.9886363636363636,
+  "final_sentinel_outputs": 0,
+  "final_empty_outputs": 0,
+  "pilot_candidate_lr": 0.0003,
+  "generalization_verified": false,
+  "checkpoint_saved": false
+}

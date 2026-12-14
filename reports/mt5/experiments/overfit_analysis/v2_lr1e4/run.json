@@ -1,0 +1,62 @@
+{
+  "config": {
+    "data": {
+      "dataset_id": "hnhung/DS201",
+      "max_source_length": 512,
+      "max_target_length": 64,
+      "memorization": true,
+      "revision": "f893f4ada30aae3c915e07a8330ed96ab06e0848",
+      "train_samples": 32,
+      "validation_samples": null
+    },
+    "generation": {
+      "length_penalty": 1.0,
+      "max_new_tokens": 64,
+      "num_beams": 1
+    },
+    "model": {
+      "id": "google/mt5-small",
+      "revision": "73fb5dbe4756edadc8fbe8c769b0a109493acf7a"
+    },
+    "seed": 42,
+    "training": {
+      "batch_size": 4,
+      "device": "cuda",
+      "early_stopping_patience": 30,
+      "eval_batch_size": 8,
+      "gradient_accumulation_steps": 1,
+      "gradient_clip": 1.0,
+      "learning_rate": 0.0001,
+      "max_epochs": 30,
+      "precision": "bf16",
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.01
+    }
+  },
+  "environment": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.51.3",
+      "sentencepiece": "0.2.3",
+      "protobuf": "6.33.6",
+      "huggingface-hub": "0.36.2",
+      "tokenizers": "0.21.4",
+      "datasets": "3.6.0",
+      "accelerate": null,
+      "numpy": "2.1.3",
+      "PyYAML": "6.0.4",
+      "matplotlib": "3.11.2",
+      "rouge-score": "0.1.2"
+    },
+    "cuda": "13.0",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "bf16": true
+  },
+  "resolved_precision": "bf16",
+  "device": "cuda",
+  "train_records": 32,
+  "validation_records": 32,
+  "planned_updates": 240
+}

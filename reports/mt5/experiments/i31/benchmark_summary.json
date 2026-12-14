@@ -1,0 +1,33 @@
+[
+  {
+    "run": "length_768_seed_42",
+    "beam": 4,
+    "batch_size": 1,
+    "warmup": 20,
+    "n": 500,
+    "latency_mean_ms": 188.58608605000336,
+    "latency_median_ms": 182.10288200134528,
+    "latency_p95_ms": 265.5126460002066,
+    "peak_allocated_mib": 1454.81982421875,
+    "peak_reserved_mib": 1750.0,
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "torch": "2.11.0+cu130",
+    "scope": "synchronized model.generate only; PyTorch peak allocated/reserved from before model load through all 520 inferences",
+    "precision": "bf16_autocast_fp32_weights",
+    "input_length": 768,
+    "max_new_tokens": 64,
+    "end_to_end_mean_ms": 190.13580282209296,
+    "end_to_end_median_ms": 183.3755019979435,
+    "end_to_end_p95_ms": 266.78616749941284,
+    "benchmark_input_sha256": "3dae7d66f6d908600d64316bc0aa9c776c8c4aa96be5b46a5d24380875e3db40",
+    "benchmark_input_exact_match": true,
+    "checkpoint_sha256": "e2c3fdd92babab6c26bfbf7445f7b19af5a53bdcea1e2f25424150dd9741d2df",
+    "model_zip_sha256": "467c349cfe30f38194978642d08487f25da54f22a1f0e3652eb304cbf404f8f1",
+    "parameters": 300176768,
+    "stored_predictions_matches": 520,
+    "elapsed_seconds": 99.19092881599863,
+    "test_evaluated": false,
+    "hardware_matches_tv1": false,
+    "timing_scope_tv1_exact_match": "unverified: TV1 internal evaluator absent from supplied ZIP"
+  }
+]

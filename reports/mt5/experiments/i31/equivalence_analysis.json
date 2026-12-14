@@ -1,0 +1,28 @@
+{
+  "status": "exploratory only; no prespecified margin",
+  "source": "analysis/paired_bootstrap.csv",
+  "conditional_on_fixed_training_seeds": true,
+  "ci90": [
+    {
+      "A": "512",
+      "B": "768",
+      "seed": "mean_fixed_seeds",
+      "ci90_low": "0.09135132465191426",
+      "ci90_high": "0.6177798794414886"
+    },
+    {
+      "A": "512",
+      "B": "1024",
+      "seed": "mean_fixed_seeds",
+      "ci90_low": "0.25610753445168716",
+      "ci90_high": "0.8828091174558639"
+    },
+    {
+      "A": "768",
+      "B": "1024",
+      "seed": "mean_fixed_seeds",
+      "ci90_low": "-0.04771959220575603",
+      "ci90_high": "0.4644955530094507"
+    }
+  ]
+}

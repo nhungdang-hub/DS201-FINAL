@@ -1,0 +1,19 @@
+{
+  "task": "I06-Pilot",
+  "status": "PASS_OPERATIONAL",
+  "train_samples": 1000,
+  "validation_samples": 200,
+  "completed_epochs": 3,
+  "global_step": 189,
+  "learning_rate": 0.0003,
+  "best_epoch": 3,
+  "validation_loss": 2.459471352527484,
+  "greedy_rougeL": 0.13218204572282563,
+  "beam3_rougeL": 0.16818,
+  "beam5_rougeL": 0.18093,
+  "candidate_num_beams": 5,
+  "local_resume": "PASS",
+  "external_resume": "NOT_VERIFIED",
+  "persistent_checkpoint": "NOT_VERIFIED",
+  "test_evaluated": false
+}

@@ -5,9 +5,16 @@ MODEL_ID = 'google/mt5-small'
 REVISION = '73fb5dbe4756edadc8fbe8c769b0a109493acf7a'
 
 
-def load_tokenizer(path=MODEL_ID, revision=REVISION):
+def load_tokenizer(path=MODEL_ID, revision=REVISION, *, local_files_only=False):
     from transformers import T5Tokenizer
+    if local_files_only:
+        from pathlib import Path
+        path = Path(path)
+        if not path.is_dir():
+            raise FileNotFoundError(f"Missing local pretrained directory: {path}")
     kwargs = {'revision': revision} if path == MODEL_ID else {}
+    if local_files_only:
+        kwargs['local_files_only'] = True
     tok = T5Tokenizer.from_pretrained(path, legacy=True, **kwargs)
     assert (tok.pad_token_id, tok.eos_token_id, tok.unk_token_id, len(tok)) == (0, 1, 2, 250100)
     tok.truncation_side = tok.padding_side = 'right'

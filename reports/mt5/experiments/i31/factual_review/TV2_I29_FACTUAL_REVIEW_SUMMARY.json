@@ -1,0 +1,82 @@
+{
+  "status": "COMPLETED_ASSISTANT_REVIEW_HUMAN_CONFIRMATION_PENDING",
+  "scope": "40 validation articles, 120 headlines, seed 42; article-relative factuality only",
+  "source_file_sha256": "379d16ef7301a246b83cf78fe5ebe34814e8215a7cbe3b8348de267a8f623319",
+  "matches_export_kit_review": true,
+  "selected_768_predictions_match_kit": true,
+  "rubric": {
+    "factuality": {
+      "S": "SUPPORTED",
+      "C": "CONTRADICTED",
+      "U": "UNSUPPORTED",
+      "A": "AMBIGUOUS"
+    },
+    "salience": {
+      "M": "MAIN_OR_VALID_ANGLE",
+      "P": "PARTIAL_OR_SECONDARY",
+      "X": "MISLEADING_OR_UNUSABLE"
+    },
+    "wording": {
+      "N": "NONE_NOTED",
+      "G": "AWKWARD_OR_INCOMPLETE",
+      "R": "REPETITION",
+      "Q": "NONVERBATIM_QUOTATION"
+    }
+  },
+  "summary": [
+    {
+      "input_length": 512,
+      "reviewed": 40,
+      "supported": 27,
+      "contradicted": 9,
+      "unsupported": 2,
+      "ambiguous": 2,
+      "main_or_valid_angle": 12,
+      "partial_or_secondary": 20,
+      "misleading_or_unusable": 8,
+      "wording_issue": 9,
+      "repetition": 2,
+      "nonverbatim_quotation": 0,
+      "awkward_or_incomplete": 7
+    },
+    {
+      "input_length": 768,
+      "reviewed": 40,
+      "supported": 24,
+      "contradicted": 10,
+      "unsupported": 3,
+      "ambiguous": 3,
+      "main_or_valid_angle": 13,
+      "partial_or_secondary": 16,
+      "misleading_or_unusable": 11,
+      "wording_issue": 11,
+      "repetition": 3,
+      "nonverbatim_quotation": 1,
+      "awkward_or_incomplete": 7
+    },
+    {
+      "input_length": 1024,
+      "reviewed": 40,
+      "supported": 23,
+      "contradicted": 6,
+      "unsupported": 7,
+      "ambiguous": 4,
+      "main_or_valid_angle": 12,
+      "partial_or_secondary": 20,
+      "misleading_or_unusable": 8,
+      "wording_issue": 10,
+      "repetition": 1,
+      "nonverbatim_quotation": 2,
+      "awkward_or_incomplete": 7
+    }
+  ],
+  "limitations": [
+    "Single AI reviewer; no independent human verification or inter-rater agreement.",
+    "Sampling mechanism not established from supplied CSV; not a population error estimate.",
+    "No external fact-checking; article text is the reference for factual consistency, not proof of real-world truth.",
+    "Labels are judgment calls; ambiguous or unsupported is not equivalent to contradicted.",
+    "No predetermined factuality threshold or ranking override; review does not automatically change selected checkpoint.",
+    "One wording flag per headline; counts are not exhaustive and are separate from factual status."
+  ],
+  "selected_model": "768 tokens seed 42; proposed under group ROUGE/cost protocol, factual errors must be disclosed."
+}

@@ -6,7 +6,7 @@ Dự án dùng nội dung bài báo từ VnExpress, Dân trí và Tuổi Trẻ �
 | --- | --- | --- |
 | [Tiền xử lý](preprocessing/) | Chuẩn hóa, loại bài trùng, chia tập và kiểm tra dữ liệu. Bản 30k đã qua kiểm tra toàn vẹn. | [Cấu hình](configs/preprocessing.yaml) · [Báo cáo 30k](reports/dataset/v1.2-30k.json) |
 | [TV1 · Seq2Seq GRU](models/seq2seq_gru/) | Có baseline và Bahdanau Attention. Đã thử trên mẫu nhỏ, còn bước so sánh hai mô hình trên toàn bộ tập huấn luyện. | [Notebook](notebooks/train_seq2seq_gru.ipynb) · [Thí nghiệm A1–A5](configs/seq2seq_gru/experiments/) · [Báo cáo](reports/seq2seq_gru/IMPLEMENTATION_REPORT.md) |
-| [TV2 · mT5-small](models/mt5/) | Đã hoàn thành fine-tuning, Input Length Study, Learning Rate Study, Model Selection và export best model. | [Best config](configs/mt5/best.yaml) · [Handoff](reports/mt5/SOURCE_HANDOFF.md) · [Kết quả thực nghiệm](reports/mt5/experiments/model_selection/experiment_summary.csv) |
+| [TV2 · mT5-small](models/mt5/) | Đã chốt 768 tokens, seed 42, Beam 4 trên validation. | [Cấu hình cuối](configs/mt5/best.yaml) · [Bàn giao I31](reports/mt5/I31_HANDOFF.md) · [Kết quả](reports/mt5/experiments/i31/README.md) |
 | [TV3 · ViT5-base](models/vit5/) | Có mã huấn luyện và suy luận. Cả hai còn phụ thuộc vào `evaluation.evaluate`, hiện chưa có trong kho. | [Cấu hình](configs/vit5/config.yaml) |
 
 ## Cài đặt và kiểm thử
@@ -22,7 +22,7 @@ Dùng Python 3.11 trở lên. Chạy các lệnh PowerShell từ thư mục gố
 Mỗi dòng đã bao gồm gói của dòng trước. Nên tạo môi trường riêng cho mT5 vì [tệp cài đặt](requirements/mt5.txt) cố định phiên bản Transformers và một số thư viện liên quan. Nếu dùng GPU, cài bản PyTorch phù hợp với máy trước, sau đó kiểm tra bằng `python -m pip check`.
 **Lưu ý môi trường mT5:** Pipeline Kaggle Offline sử dụng một số cơ chế lưu checkpoint và khóa file dành cho Linux (`fcntl`, `os.O_DIRECTORY`). Khi kiểm thử trên Windows, khuyến nghị sử dụng Ubuntu WSL 2 với Python 3.12 và dependencies trong `requirements/mt5.txt`.
 
-Kết quả kiểm định ngày 14/12/2026: 111/111 regression tests PASS trên Ubuntu WSL 2 (CPU), không có failed hoặc skipped tests. Các script revised chưa được kiểm thử lại end-to-end trên GPU.
+I14 Revised có 111/111 test đạt trên Ubuntu WSL 2 CPU. I31 có 122/122 test đạt trên Linux CPU, gồm 11 test mới. Xem [kết quả I31](reports/mt5/I31_TEST_RESULTS.json). I31 chưa chạy lại end-to-end trên Kaggle GPU.
 
 ## Dữ liệu dùng cho thí nghiệm
 
@@ -111,64 +111,41 @@ python -m models.mt5.train --config configs/mt5/smoke.yaml --output-dir outputs/
 ```
 
 Tiếp theo, kiểm tra khả năng ghi nhớ 32 mẫu train, chạy thử trên 1.000 mẫu train và 200 mẫu validation, rồi kiểm tra khả năng tiếp tục từ checkpoint. [Hướng dẫn mT5](reports/mt5/Handoff.md) có lệnh cụ thể và điều kiện chạy toàn bộ dữ liệu. Xem thêm [báo cáo triển khai](reports/mt5/IMPLEMENTATION_REPORT.md).
-### TV2 — Kết quả thực nghiệm mT5-small
 
-**Cập nhật: 14/12/2026**
+### Kết quả mT5-small trên validation
 
-Đã hoàn thành:
+| Giai đoạn | Input | Learning rate | Seed | Decoding và metric | ROUGE-1 / ROUGE-2 / ROUGE-L |
+| --- | ---: | ---: | ---: | --- | --- |
+| Winner lịch sử I14 | 1024 | 3e-4 | 42 | Greedy, metric TV2 lịch sử | 30,35 / 16,86 / 26,97 |
+| Winner theo quy tắc của nhóm ở I23–I24 | 512 | 3e-4 | 42 | Beam 4, metric chung | 30,95 / 18,01 / 27,79 |
+| **Cấu hình cuối I31** | **768** | **3e-4** | **42** | **Beam 4, metric chung** | **31,15 / 18,16 / 27,98** |
 
-- Kaggle Offline Deployment với BF16.
-- Smoke Test, Overfit 32 và Pilot Training.
-- Full Training trên 24.000 mẫu train.
-- Input Length Study: 128, 256, 512 và 1024 tokens.
-- Learning Rate Study.
-- Model Selection trên 3.000 mẫu validation.
-- Export best model sang Hugging Face Safetensors.
-- Phân tích hiệu năng theo độ dài bài báo và nguồn báo.
-- Code Review và regression tests I14-QA.
+Cấu hình cuối dùng checkpoint epoch 5, tối đa 64 token sinh mới, length penalty 1,0, tắt sampling. Trong lúc huấn luyện, epoch tốt nhất được chọn bằng Greedy và metric lịch sử (thang 0–1). Bảng trên biểu diễn các điểm trên thang 0–100. Xem [bảng I14](reports/mt5/experiments/model_selection/experiment_summary.csv), [12 kết quả Beam 4](reports/mt5/experiments/i31/beam4_scores.csv) và [lịch sử huấn luyện 768/42](reports/mt5/experiments/i31/training/length_768_seed_42/history.json).
 
-#### Kết quả Model Selection
+Ở seed 42, ROUGE-L của 1024 cao hơn 768 khoảng 0,053 điểm, CI 95% [−0,404, 0,488]. Nhóm chọn 768 theo chi phí quan sát thấp hơn. Phân tích ba training seed 42–44 mang tính bổ sung và kiểm tra equivalence chỉ mang tính thăm dò. Factual review do AI thực hiện trên 40 bài validation. Benchmark TV2 chạy trên RTX PRO 6000 Blackwell, còn TV1 chạy trên Tesla T4. Phạm vi đo thời gian giữa hai hệ thống chưa được xác nhận giống nhau. Mô hình mT5-small chưa được đánh giá trên test set.
 
-| Input length | Learning rate | ROUGE-1 | ROUGE-2 | ROUGE-L |
-|---:|---:|---:|---:|---:|
-| 128 | 3e-4 | 24,42% | 13,05% | 21,90% |
-| 256 | 3e-4 | 27,45% | 14,91% | 24,65% |
-| 512 | 3e-4 | 29,05% | 15,98% | 26,03% |
-| 1024 | 1e-4 | 27,68% | 15,06% | 24,73% |
-| **1024** | **3e-4** | **30,35%** | **16,86%** | **26,97%** |
+I29 ghi nhận export Safetensors **PASS 8/8** trên GPU. I31 chấm lại 27.000 dự đoán validation của 9 run và đối chiếu **520/520** dự đoán benchmark với dự đoán validation lưu sẵn. Checkpoint và gói model do nhóm lưu riêng. Xem [bằng chứng, cách kiểm lại và quy trình Kaggle](reports/mt5/experiments/i31/README.md).
 
-Các kết quả được đo trên validation set với Greedy Search.
+### Suy luận và chấm điểm
 
-#### Best mT5-small
+Từ repo root, đặt checkpoint đã xác minh và Kaggle Input đã seal ở kho riêng. Tệp JSONL suy luận cần `id` và `text`, có thể kèm `summary` và `source`. `--config` chọn hồ sơ 768/Beam 4 và đối chiếu SHA-256 checkpoint. Lệnh dưới đây dùng BF16 trên GPU tương thích, cùng phương thức giải mã đã đo.
 
-- Parameters: 300.176.768.
-- Maximum input length: 1024 tokens.
-- Maximum target length: 64 tokens.
-- Learning rate: 3e-4.
-- Effective batch size: 16.
-- Best epoch: 5.
-- Precision: BF16.
-- Seed: 42.
+```powershell
+$ckpt = "D:/ds201-private/i28-768-seed42/best.pt"
+$bundle = "D:/ds201-private/i06-input"
+python -m models.mt5.inference --config configs/mt5/best.yaml --checkpoint $ckpt `
+  --offline-input $bundle --input "D:/ds201-private/articles.jsonl" `
+  --output outputs/mt5/i31/predictions.jsonl --device cuda --precision bf16
+```
 
-Best model được lựa chọn trong phạm vi năm cấu hình đã khảo sát. Trọng số được lưu riêng trong `mt5_best_tv2.zip`, phục vụ Decoding Strategy do TV3 phụ trách.
+Để chấm trên dự đoán validation đã lưu, dùng [metric chung](models/mt5/group_evaluate.py) từ repo root. Lệnh xử lý một tệp hoặc so sánh hai tệp cùng ID và tiêu đề gốc bằng paired bootstrap.
 
-#### Tài liệu và khả năng tái lập
+```powershell
+python -m models.mt5.group_evaluate "D:/ds201-private/validation-predictions.jsonl"
+```
 
-- [Source Handoff](reports/mt5/SOURCE_HANDOFF.md)
-- [Best model configuration](configs/mt5/best.yaml)
-- [Experiment summary](reports/mt5/experiments/model_selection/experiment_summary.csv)
-- [Input Length Analysis](reports/mt5/experiments/length_analysis/stratified_metrics.csv)
-- [Kaggle preparation notebook](notebooks/prepare_mt5_kaggle.ipynb)
-- [Kaggle training notebook](notebooks/train_mt5_kaggle.ipynb)
-- [QA test results](reports/mt5/I14_QA_TEST_RESULTS.json)
+Xem [bàn giao I31](reports/mt5/I31_HANDOFF.md) để chạy validation từ checkpoint, dùng cấu hình huấn luyện Greedy lịch sử và áp overlay vào repository đang stage I14 Revised. [Bàn giao I14](reports/mt5/SOURCE_HANDOFF.md) lưu quy trình kiểm chứng và Kaggle Input gốc.
 
-#### Trạng thái tiếp theo
-
-- TV3: thực hiện Decoding Strategy trên best model.
-- Nhóm: khóa cấu hình cuối cùng trước khi đánh giá test.
-- TV2: tổng hợp báo cáo thực nghiệm và tham gia các nhiệm vụ chung.
-
-Official test set chưa được sử dụng cho model selection. Các entry point revised đã qua kiểm thử CPU; chưa kiểm thử lại end-to-end trên Kaggle GPU.
 ## Tiền xử lý từ dữ liệu thô
 
 Chỉ cần bước này khi xây dựng lại dữ liệu từ ba nguồn. Lệnh tạo các tập ở `data/splits/`. Bản 30k còn qua khâu duyệt, làm sạch và [lấy mẫu từ v1.1](models/seq2seq_gru/scale_dataset.py).

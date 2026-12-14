@@ -1,0 +1,10 @@
+{
+  "best.pt": "351f95c0400152f9c57b8df90c0eeefaab7dfb65e1cfa819dcfd68ea61c7a309",
+  "last.pt": "97e1a1133a87117861801e5652d56f23c330e75ba116b54cf052fb99d928e0fe",
+  "run.json": "ebb88db19c6af4597ffee57650391b7baaf9a3bf3118b2feed083253de991dd0",
+  "model.json": "2e7bb55e236dbe7aee4192eae6174316e925c413f2a9ed608b4e3560d2e8bc0c",
+  "history.json": "c71f23928eee1e06876b50577567f29c5f755e91e694076b882cc719e1e9e22e",
+  "loss_curve.png": "171d0bbfb2e39ab41152857b8f84f4b3dcae3f72898148a461ee224dfadb1ee8",
+  "rouge_curve.png": "a7d96613aca76f915b7149317d147c81fbbe7ce83bbb6649b3b890cbf5fefd03",
+  "checkpoint_storage.json": "0abe42de78e6a683321523bca9fe387b19d6fb45e3813fa52dcde9c26018b9d0"
+}

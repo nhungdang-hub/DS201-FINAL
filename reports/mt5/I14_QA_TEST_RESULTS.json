@@ -1,0 +1,104 @@
+{
+  "task": "I14-QA",
+  "date_local": "2026-12-14",
+  "repository": "nhungdang-hub/DS201-FINAL",
+  "git_base": "484fa2ff1ebf79353e1e4adef37f1bc60581e2ef",
+  "pinned_i06_base": "b91ee0846f06ed6fb2efbd3577e42760f9baa0b0",
+  "review_status": "READY_FOR_RCC_REVIEW",
+  "environment": {
+    "architecture": "x86_64",
+    "os": "Linux",
+    "python": "3.12.16",
+    "torch_cuda_available": false,
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "pytest": "8.4.2",
+      "transformers": "4.51.3",
+      "datasets": "3.6.0",
+      "sentencepiece": "0.2.3",
+      "rouge-score": "0.1.2",
+      "PyYAML": "6.0.3",
+      "pandas": "2.2.3",
+      "beautifulsoup4": "4.15.0"
+    },
+    "git": "git version 2.56.1"
+  },
+  "cpu_suite": {
+    "status": "PASS",
+    "passed": 111,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 12.319,
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 python -m pytest -q",
+    "tv2": {
+      "total": 72,
+      "i14_qa": 43,
+      "previous_tv2": 29
+    },
+    "other_repo_regressions": {
+      "seq2seq_gru": 8,
+      "preprocessing": 31
+    },
+    "fixture_scope": "CPU, synthetic torch checkpoints/tensors, mock generation, historical metadata and local Git fixtures. No official dataset split was evaluated.",
+    "setup_note": "Initial full-suite collection lacked repository dependency beautifulsoup4. Installed the declared dependency in the environment and reran the full suite with pytest 8.4.2."
+  },
+  "findings": {
+    "QA-01": {
+      "status": "ADDRESSED",
+      "cpu_tests": 9,
+      "original": "REPRODUCED_REAL_GIT_ARCHIVE",
+      "actual_pinned_worktree_source_staging": "PASS"
+    },
+    "QA-02": {
+      "status": "ADDRESSED",
+      "cpu_tests": 12,
+      "original": "REPRODUCED_SYNTHETIC_CONTROLLER_BASELINE_GAP"
+    },
+    "QA-03": {
+      "status": "ADDRESSED",
+      "cpu_tests": 11,
+      "original": "REPRODUCED_SYNTHETIC_CONTRADICTORY_PACKAGE"
+    },
+    "QA-04": {
+      "status": "ADDRESSED",
+      "cpu_tests": 10,
+      "original": "SOURCE_AND_HISTORICAL_METADATA_REVIEW"
+    },
+    "QA-05": {
+      "status": "ADDRESSED_HISTORICAL_ONLY",
+      "cpu_tests": 1,
+      "original": "SOURCE_REVIEW"
+    }
+  },
+  "static_validation": {
+    "python_and_preparation_training_notebook_code_syntax": "PASS",
+    "original_source_zip_crc": "PASS",
+    "recovered_source_zip_crc": "PASS",
+    "verified_run_evidence_hashes": 36,
+    "absent_checkpoint_members": 12,
+    "verified_historical_model_handoff_hashes": 8,
+    "verified_full_scale_config_history_consistency": 5,
+    "i12_weighted_aggregation": "PASS",
+    "unchanged_historical_evidence_and_experiment_config": "PASS",
+    "core_training_byte_comparison": "PASS",
+    "checked_best": {
+      "model": "google/mt5-small",
+      "max_source_length": 1024,
+      "learning_rate": 0.0003,
+      "best_epoch": 5,
+      "validation_rougeL": 0.26967994370236054
+    }
+  },
+  "not_executed": {
+    "complete_kaggle_cpu_input_preparation": "NOT_RUN",
+    "kaggle_gpu_model_selection": "NOT_RUN",
+    "kaggle_gpu_validation_and_i12_analysis": "NOT_RUN",
+    "kaggle_gpu_export_and_real_weight_package": "NOT_RUN",
+    "external_resume": "NOT_VERIFIED",
+    "independent_persistent_real_weights": "NOT_VERIFIED",
+    "full_training": "NOT_RUN",
+    "official_test_set": "NOT_USED",
+    "github_commit_or_push": "NONE"
+  }
+}

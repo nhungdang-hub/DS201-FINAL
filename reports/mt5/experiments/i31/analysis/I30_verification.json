@@ -1,0 +1,24 @@
+{
+  "status": "PASS (artifact verification)",
+  "i30_zip_sha256": "07d308ffa6b284d532078c3c9b516f91d36c8f42098937e3bd7047250f0f2ee4",
+  "checks": {
+    "zip_crc": true,
+    "prior_archive_sha256_manifest": true,
+    "shared_input_sha256": true,
+    "ordered_ids_and_references": true,
+    "source_match": true,
+    "warmup_flags": true,
+    "predictions_match_stored": 520,
+    "latency_recomputed_from_500_rows": true,
+    "summary_csv_json_consistent": true,
+    "checkpoint_and_export_zip_hash_metadata_match": true,
+    "peak_json_summary_match": true,
+    "bench_entry_syntax": true
+  },
+  "limitations": [
+    "GPU measurements and peak VRAM are reported by Kaggle, not independently measured here.",
+    "TV1 Tesla T4 vs TV2 Blackwell; TV1 internal timing implementation absent.",
+    "TV1 max_new_tokens=63 vs TV2=64 as previously inspected; no speed ranking under matched hardware.",
+    "Weights not supplied to RCC; hash metadata compared, weights not independently inspected."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "A": "768 seed 42",
+  "B": "1024 seed 42",
+  "delta_rougeL_points": 0.05268565788258719,
+  "ci95": [
+    -0.40372321325564453,
+    0.4876667090811384
+  ],
+  "replicates": 10000,
+  "seed": 42,
+  "selection": "768, lower observed computational cost",
+  "source": "I29 paired_bootstrap.csv"
+}

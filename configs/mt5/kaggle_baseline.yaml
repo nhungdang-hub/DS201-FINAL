@@ -1,0 +1,29 @@
+# Starting configuration, not experimentally optimized.
+seed: 42
+model:
+  id: google/mt5-small
+  revision: 73fb5dbe4756edadc8fbe8c769b0a109493acf7a
+data:
+  dataset_id: hnhung/DS201
+  revision: f893f4ada30aae3c915e07a8330ed96ab06e0848
+  max_source_length: 512
+  max_target_length: 64
+  train_samples: null
+  validation_samples: null
+  memorization: false
+training:
+  batch_size: 8
+  eval_batch_size: 8
+  gradient_accumulation_steps: 2
+  learning_rate: 5.0e-05
+  weight_decay: 0.01
+  max_epochs: 5
+  gradient_clip: 1.0
+  warmup_ratio: 0.05
+  early_stopping_patience: 2
+  device: cuda
+  precision: bf16
+generation:
+  num_beams: 1
+  max_new_tokens: 64
+  length_penalty: 1.0

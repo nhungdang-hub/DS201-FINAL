@@ -1,0 +1,18 @@
+{
+  "loss_curve.png": "5385c05b085857fec31f51ff16242a3f3c800e24d574293cb9fd08613531677b",
+  "generation_config.json": "845873f3fc5fffaa03e5a9188a5a98f4d01d3b13fe9e11ab971b0b9260157341",
+  "special_tokens_map.json": "80f4c6c5cf3867d7669ff8aa8f6aebb8a7499322e62d7faae06262d6014edd61",
+  "validation_metrics.json": "587b844b20ea440b71d227d6cbd6ce25df5870941d20f43f94aa3f5b42a711b9",
+  "config.json": "b367d87f8f81ec0c7447b794edd29d4ca86e02e2309fda28d9d91124f0c79d84",
+  "training_config.json": "99a8ef3126aef9141b7e1f7d1b80049a9a12b3d819bfbc784145eca95d4ef119",
+  "rouge_curve.png": "e3c93aa2cca6b21405807af9e0892feb7cc2f9caff4c159c0388d9874f3bc497",
+  "history.json": "82873ddee819f038a54937ce20515b5d11c7bd4738a306b4b5b9d103976d07cd",
+  "tokenizer_config.json": "e0e0bcf80193a9d8c0b24f54db22f4eb70c9b013586c22910782582016a29e5a",
+  "spiece.model": "ef78f86560d809067d12bac6c09f19a462cb3af3f54d2b8acbba26e1433125d6",
+  "README.md": "dbb6490a9d655ae048ab398157b3c074362bdffd9e3b17f46b281146c1760ba0",
+  "model.safetensors": "20bdfccf0fbd091662f170a64e63f29292ea36d5991b4f29b77a18801692612f",
+  "experiment_summary.csv": "8ec5594043319083ceb30135d307a57c68aa3dde01985744deef686bc33c5ea5",
+  "runtime_versions.json": "4c743a66cf89212fa7661c1f505c5b3de51b942956340ba8b6c0b79f7c139fbf",
+  "export_verification.json": "03e38ac03156d6618f31452f54b721e1c2b46a9ebcce966553915f2859628496",
+  "inference.py": "aab7df3d7552037951752a325c95a62f3e628266e28194e6e520cde29d165aa9"
+}

@@ -1,0 +1,9 @@
+{
+  "teacher_forcing_ce": 1.3523991393648889,
+  "token_accuracy": 0.6766528925619835,
+  "empty_predictions": 0,
+  "unique_predictions": 32,
+  "rouge1": 0.2616419956765924,
+  "rouge2": 0.1437143088585999,
+  "rougeL": 0.24075599230571
+}

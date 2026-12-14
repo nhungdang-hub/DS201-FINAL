@@ -1,0 +1,16 @@
+{
+  "run": "length_1024",
+  "input_length": 1024,
+  "learning_rate": 0.0003,
+  "epochs": 5,
+  "best_epoch": 5,
+  "updates": 7500,
+  "validation_loss": 1.5404919330975837,
+  "rouge1": 0.30347178929155616,
+  "rouge2": 0.16858138332964762,
+  "rougeL": 0.26967994370236054,
+  "training_seconds": 1176.983187900003,
+  "total_epoch_seconds": 1618.3521638620023,
+  "peak_vram_gib": 18.08480167388916,
+  "checkpoint": "/tmp/i06-recovery-o095mzxa/model_selection_runs/length_1024/best.pt"
+}

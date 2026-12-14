@@ -1,0 +1,12 @@
+{
+  "prediction_count": 27000,
+  "unique_ids": 3000,
+  "weights_verified": false,
+  "input_zip_sha256": {
+    "TV2_I25_MULTI_SEED_RESULTS.zip": "dc16f9d0bf4f8ddd8ceb7bfa34a29f178bf2c3143ad4399865ad08972bdd8fcb",
+    "TV2_I28B_768_MULTI_SEED_RESULTS_LIGHT.zip": "c030dfef34d38e3e28bda46fbcbb7b97a3c8d0d19c4e916028c3ea9373fd66c8",
+    "TV2_I28_LENGTH768_RESULTS.zip": "cc8752d295a35162dec350ff310c2ab2ca69eaee57d58f2c0e7e2db1ae888b93",
+    "TV2_I14_Source_Integration_Revised(2).zip": "64401b3cd87895c6fd4391e3f4b916aa3bb191524860a5719514bea8a358b136"
+  },
+  "metric_sha256": "fda803b68a1da9bd21693b470b514499de68726a6ab6ae68b76dca5f6a2c22fe"
+}

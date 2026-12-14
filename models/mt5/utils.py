@@ -6,13 +6,16 @@ import torch
 import yaml
 
 
+BEAM_COUNTS = (1, 3, 4, 5)
+
+
 def load_config(path):
     c=yaml.safe_load(Path(path).read_text(encoding='utf-8'))
     assert c['model']['id']=='google/mt5-small'
     assert c['model']['revision']=='73fb5dbe4756edadc8fbe8c769b0a109493acf7a'
     t=c['training']; d=c['data']; g=c['generation']
     if min(t['batch_size'],t['gradient_accumulation_steps'],t['max_epochs'],d['max_source_length'],d['max_target_length'],g['max_new_tokens'])<1: raise ValueError('Invalid positive configuration')
-    if g['num_beams'] not in (1,3,5): raise ValueError('Invalid beams')
+    if g['num_beams'] not in BEAM_COUNTS: raise ValueError('Invalid beams')
     return c
 
 

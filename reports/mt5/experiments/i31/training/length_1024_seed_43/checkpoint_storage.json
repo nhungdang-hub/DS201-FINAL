@@ -1,0 +1,14 @@
+{
+  "epoch": 5,
+  "seconds": 11.779147307999665,
+  "preflight": {
+    "free_bytes": 2673584168960,
+    "additional_bytes": 8950994944,
+    "reserve_bytes": 2147483648,
+    "output_bytes": 9606565175,
+    "dependency_bytes": 705320689,
+    "cache_bytes": 52667
+  },
+  "best_bytes": 1200799043,
+  "last_bytes": 3602389643
+}

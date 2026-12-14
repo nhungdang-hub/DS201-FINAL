@@ -1,0 +1,10 @@
+{
+  "torch": "2.11.0+cu130",
+  "transformers": "4.51.3",
+  "sentencepiece": "0.2.3",
+  "protobuf": "6.33.6",
+  "tokenizers": "0.21.4",
+  "huggingface-hub": "0.36.2",
+  "safetensors": "0.8.0",
+  "numpy": "2.1.3"
+}

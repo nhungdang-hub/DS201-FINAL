@@ -1,0 +1,63 @@
+{
+  "epoch": 3,
+  "best": 0.13218204572282563,
+  "bad_epochs": 0,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 8.911567492738232,
+      "optimizer_updates": 63,
+      "gradient_norm_mean": 995.3493003996592,
+      "gradient_norm_max": 8499.8955078125,
+      "learning_rate": 0.00020999999999999998,
+      "validation_loss": 2.718267675551296,
+      "generation_seconds": 6.531580589000669,
+      "rouge1": 0.13108794529790152,
+      "rouge2": 0.05683330135539356,
+      "rougeL": 0.11761551464600194,
+      "seconds": 12.911600795999902,
+      "train_seconds": 5.8629916879999655,
+      "validation_seconds": 7.048609508000027,
+      "peak_gpu_memory_bytes": 11814003200,
+      "peak_reserved_gpu_bytes": 17171480576
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.423168277518903,
+      "optimizer_updates": 63,
+      "gradient_norm_mean": 5.804944386557927,
+      "gradient_norm_max": 50.5941276550293,
+      "learning_rate": 0.00010499999999999999,
+      "validation_loss": 2.4861799960590023,
+      "generation_seconds": 3.162076588000218,
+      "rouge1": 0.13315039774395246,
+      "rouge2": 0.06648506025562438,
+      "rougeL": 0.12605132373876718,
+      "seconds": 9.504971323000063,
+      "train_seconds": 5.847159615999999,
+      "validation_seconds": 3.6578120670001226,
+      "peak_gpu_memory_bytes": 11811754496,
+      "peak_reserved_gpu_bytes": 19142803456
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.0658817337434288,
+      "optimizer_updates": 63,
+      "gradient_norm_mean": 4.191293640742226,
+      "gradient_norm_max": 7.833120346069336,
+      "learning_rate": 0.0,
+      "validation_loss": 2.459471352527484,
+      "generation_seconds": 4.010686923000321,
+      "rouge1": 0.14402011522463604,
+      "rouge2": 0.07357608740502215,
+      "rougeL": 0.13218204572282563,
+      "seconds": 10.355461229999946,
+      "train_seconds": 5.84368302699977,
+      "validation_seconds": 4.5117788530001235,
+      "peak_gpu_memory_bytes": 11813294592,
+      "peak_reserved_gpu_bytes": 17131634688
+    }
+  ],
+  "global_step": 189,
+  "best_epoch": 3
+}

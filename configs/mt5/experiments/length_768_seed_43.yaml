@@ -1,0 +1,28 @@
+data:
+  dataset_id: hnhung/DS201
+  max_source_length: 768
+  max_target_length: 64
+  memorization: false
+  revision: f893f4ada30aae3c915e07a8330ed96ab06e0848
+  train_samples: null
+  validation_samples: null
+generation:
+  length_penalty: 1.0
+  max_new_tokens: 64
+  num_beams: 1
+model:
+  id: google/mt5-small
+  revision: 73fb5dbe4756edadc8fbe8c769b0a109493acf7a
+seed: 43
+training:
+  batch_size: 16
+  device: cuda
+  early_stopping_patience: 2
+  eval_batch_size: 8
+  gradient_accumulation_steps: 1
+  gradient_clip: 1.0
+  learning_rate: 0.0003
+  max_epochs: 5
+  precision: bf16
+  warmup_ratio: 0.05
+  weight_decay: 0.01

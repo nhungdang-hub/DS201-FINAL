@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "validation_samples": 8,
+  "generated_ids_identical": true,
+  "predictions_identical": true,
+  "num_beams": 1,
+  "precision": "bf16",
+  "test_evaluated": false,
+  "samples": [
+    {
+      "id": "dantri:20260725110939252",
+      "reference": "Trung Quốc nhập khẩu lượng vàng kỷ lục 2 năm",
+      "prediction": "Giá vàng Trung Quốc tăng tháng 6"
+    },
+    {
+      "id": "dantri:20260725111504603",
+      "reference": "Mẹ của Tạ Đình Phong từng là mỹ nhân Hong Kong, được tỷ phú theo đuổi",
+      "prediction": "Địch Ba Lạp được đánh giá làm 'vua sòng bài Macau'"
+    },
+    {
+      "id": "dantri:20260725115747918",
+      "reference": "Vì sao Quang Hải được công nhận bàn thắng dù đối thủ phản lưới nhà?",
+      "prediction": "Quang Hải sẽ là chủ nhân của bàn thắng ở ASEAN Cup 2026"
+    },
+    {
+      "id": "dantri:20260725130204078",
+      "reference": "Bão số 2 mạnh lên cấp 12, giật cấp 15",
+      "prediction": "Bão Noul mạnh cấp 11 vào tỉnh Quảng Đông, ít có khả năng ảnh hưởng trực tiếp đến đất liền Việt Nam"
+    },
+    {
+      "id": "dantri:20260725181108595",
+      "reference": "Lại tranh cãi \"nảy lửa\" quanh số liệu thị phần gọi xe công nghệ",
+      "prediction": "Grab Việt Nam bác bỏ thông tin về thị trường xe hai bánh"
+    },
+    {
+      "id": "dantri:20260726155941965",
+      "reference": "Nga không kích \"đại bản doanh UAV\" của Ukraine",
+      "prediction": "Nga tấn công hàng trăm máy bay không người lái ở Kiev"
+    },
+    {
+      "id": "dantri:20260726171703277",
+      "reference": "Người phụ nữ phát hiện động vật quý hiếm đi lạc vào khu dân cư",
+      "prediction": "Từng tự nguyện giao nộp động vật hoang dã qúy hiếm ở Nghệ An"
+    },
+    {
+      "id": "dantri:20260726220528304",
+      "reference": "Miền Bắc mưa to trở lại",
+      "prediction": "Hà Nội và Nam Bộ mưa rất to trên 100mm"
+    }
+  ]
+}

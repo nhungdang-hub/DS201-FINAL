@@ -1,0 +1,31 @@
+{
+  "status": "READY_FOR_REVIEW",
+  "github_head_audited": "484fa2ff1ebf79353e1e4adef37f1bc60581e2ef",
+  "legacy_bundle_base": "b91ee0846f06ed6fb2efbd3577e42760f9baa0b0",
+  "source_zip_crc": "PASS",
+  "source_zip_files": 150,
+  "recovered_notebook_cells": 91,
+  "present_evidence_hashes_verified": 36,
+  "absent_checkpoint_members": 12,
+  "present_model_handoff_manifest_members_verified": 8,
+  "local_cpu_tests": {
+    "passed": 24,
+    "skipped": 5,
+    "failed": 0,
+    "skip_reasons": [
+      "missing rouge_score (1)",
+      "missing transformers (2)",
+      "missing datasets (2)"
+    ]
+  },
+  "syntax_checks": "PASS (Python, notebook code cells, embedded CLI snippets)",
+  "full_scale_config_history_consistency": "PASS (5 runs)",
+  "I12_weighted_aggregate_consistency": "PASS",
+  "new_packer_synthetic_checksum_and_tamper_rejection": "PASS",
+  "normalized_controller_gpu_end_to_end": "NOT_RUN",
+  "normalized_export_gpu_end_to_end": "NOT_RUN",
+  "external_resume": "NOT_VERIFIED",
+  "persistent_weights": "NOT_VERIFIED_LOCALLY",
+  "official_test_evaluated": false,
+  "github_mutation": "NONE"
+}

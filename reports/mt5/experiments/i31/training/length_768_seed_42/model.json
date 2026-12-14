@@ -1,0 +1,21 @@
+{
+  "config": {
+    "vocab_size": 250112,
+    "d_model": 512,
+    "d_kv": 64,
+    "d_ff": 1024,
+    "num_layers": 8,
+    "num_decoder_layers": 8,
+    "num_heads": 6,
+    "feed_forward_proj": "gated-gelu",
+    "tie_word_embeddings": false,
+    "dropout_rate": 0.1,
+    "layer_norm_epsilon": 1e-06,
+    "pad_token_id": 0,
+    "eos_token_id": 1,
+    "decoder_start_token_id": 0,
+    "relative_attention_num_buckets": 32
+  },
+  "total_parameters": 300176768,
+  "trainable_parameters": 300176768
+}

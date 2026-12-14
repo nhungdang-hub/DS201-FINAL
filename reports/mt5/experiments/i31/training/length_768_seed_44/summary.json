@@ -1,0 +1,12 @@
+{
+  "run": "length_768_seed_44",
+  "seed": 44,
+  "input_length": 768,
+  "best_epoch": 5,
+  "greedy_rougeL": 0.2639967831486581,
+  "checkpoint_sha256": "d6367821981204107b5133ddeaf9a8bfbdc14f2f4a4c58f9e290fe857557283d",
+  "checkpoint_path": "/tmp/ds201_i28b_runs/length_768_seed_44/best.pt",
+  "train_seconds": 891.8575563400009,
+  "total_epoch_seconds": 1319.0997350669932,
+  "peak_vram_gib": 14.353554725646973
+}

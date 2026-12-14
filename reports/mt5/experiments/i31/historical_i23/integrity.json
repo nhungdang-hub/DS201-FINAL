@@ -1,0 +1,11 @@
+{
+  "zip_sha256": "457a6fc15f98a641ad84655b8c35efcc635415346c84e5cabf6a71a943cd0e23",
+  "evaluator_sha256": "fda803b68a1da9bd21693b470b514499de68726a6ab6ae68b76dca5f6a2c22fe",
+  "unique_ids": 3000,
+  "predictions": 15000,
+  "all_prediction_hashes_verified": true,
+  "reference_source_match": true,
+  "article_length_ids_match": true,
+  "weight_bytes_not_available": true,
+  "test_evaluated": false
+}

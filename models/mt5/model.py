@@ -3,9 +3,16 @@ import torch
 from .tokenizer import MODEL_ID, REVISION, shift_labels
 
 
-def load_model(path=MODEL_ID, revision=REVISION):
+def load_model(path=MODEL_ID, revision=REVISION, *, local_files_only=False):
     from transformers import MT5ForConditionalGeneration
+    if local_files_only:
+        from pathlib import Path
+        path = Path(path)
+        if not path.is_dir():
+            raise FileNotFoundError(f"Missing local pretrained directory: {path}")
     kwargs = {'revision': revision} if path == MODEL_ID else {}
+    if local_files_only:
+        kwargs['local_files_only'] = True
     model = MT5ForConditionalGeneration.from_pretrained(path, **kwargs)
     for p in model.parameters():
         p.requires_grad_(True)
@@ -36,12 +43,16 @@ def verify(model, tok):
     return info
 
 
-def inspect_batch(model, batch, device):
+def inspect_batch(model, batch, device, mode="fp32"):
+    from .utils import autocast
     model.train(); model.zero_grad(set_to_none=True)
     inputs = {k:batch[k].to(device) for k in ('input_ids','attention_mask','labels')}
     shifted = shift_labels(inputs['labels'])
     assert torch.equal(model.prepare_decoder_input_ids_from_labels(inputs['labels']), shifted)
-    out = model(**inputs, output_hidden_states=True, use_cache=False)
+    with autocast(mode, device):
+        out = model(**inputs, output_hidden_states=True, use_cache=False)
+    if mode == "bf16" and out.logits.dtype != torch.bfloat16:
+        raise RuntimeError(f"Expected BF16 logits, got {out.logits.dtype}")
     ce = torch.nn.functional.cross_entropy(out.logits.float().flatten(0,1),inputs['labels'].flatten(),ignore_index=-100)
     assert torch.allclose(out.loss.float(),ce,rtol=1e-4,atol=1e-5)
     assert torch.isfinite(ce)
@@ -56,9 +67,9 @@ def inspect_batch(model, batch, device):
     report = {'source':list(inputs['input_ids'].shape),'labels':list(inputs['labels'].shape),
               'decoder_inputs':list(shifted.shape),'encoder':list(out.encoder_last_hidden_state.shape),
               'decoder':list(out.decoder_hidden_states[-1].shape),'logits':list(out.logits.shape),
-              'loss':float(ce.detach()),'gradient_norms':grads}
+              'loss':float(ce.detach()),'gradient_norms':grads,'logits_dtype':str(out.logits.dtype)}
     model.zero_grad(set_to_none=True); model.eval()
-    with torch.no_grad():
+    with torch.no_grad(), autocast(mode, device):
         generated=model.generate(input_ids=inputs['input_ids'],attention_mask=inputs['attention_mask'],max_new_tokens=8)
     report['generated_ids']=generated.cpu().tolist()
     return report
