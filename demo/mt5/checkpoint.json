@@ -1,0 +1,9 @@
+{
+  "source": "I46H TRACE EXPORTER / configs/mt5/cad_pilot.yaml and traces manifest",
+  "checkpoint": "I29 length_768_seed_42 epoch 5",
+  "checkpoint_zip_sha256": "467c349cfe30f38194978642d08487f25da54f22a1f0e3652eb304cbf404f8f1",
+  "precision": "fp32",
+  "tokenizer_length": 250100,
+  "model_vocab_size": 250112,
+  "max_input_tokens": 768
+}

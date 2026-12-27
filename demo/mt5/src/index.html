@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:">
+  <title>AI Defending Itself — DS201</title>
+  <style>/* FONTS */</style>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-top">
+      <h1>AI Defending Itself</h1>
+      <span class="callout">mT5-small · I29 · FP32</span>
+      <label class="sr-only" for="case">Bài báo</label>
+      <select id="case">
+        <option value="1">02 — Tin học văn phòng</option>
+        <option value="0">01 — Giá xăng dầu</option>
+      </select>
+    </div>
+    <div class="mast-bottom">
+      <nav class="rail" id="rail" aria-label="Các giai đoạn replay"></nav>
+      <div class="controls">
+        <button id="play" class="primary">▸ Trình diễn</button>
+        <button id="reset" title="Về đầu" aria-label="Về đầu">↺</button>
+        <label class="sr-only" for="speed">Tốc độ</label>
+        <select id="speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+        <button id="about" aria-label="Về dữ liệu">ⓘ</button>
+        <span id="status" class="status">● Offline replay</span>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="stagehead">
+      <div class="stage-title">
+        <div class="eyebrow" id="stageNo"></div>
+        <h2 id="stageTitle"></h2>
+      </div>
+      <div class="scene-progress" aria-hidden="true"><i id="sceneProgress"></i></div>
+    </div>
+    <section class="canvas" id="canvas" aria-labelledby="stageTitle"></section>
+    <footer class="footer">
+      <span class="small" id="foot"></span>
+      <div class="progress" id="replayProgress" role="progressbar" aria-label="Tiến độ toàn bộ replay" aria-valuenow="0"><i id="progress"></i></div>
+      <span id="stageDesc"></span>
+      <button id="prev" aria-label="Giai đoạn trước">←</button>
+      <button id="next" aria-label="Giai đoạn sau">→</button>
+    </footer>
+  </main>
+  <dialog class="dialog" id="dialog">
+    <form method="dialog"><button>Đóng</button></form>
+    <h3>Về dữ liệu và phương pháp</h3>
+    <p>Replay của 12 lượt inference trên hai bài validation ngoài pilot factuality. Checkpoint I29, beam width 3, tối đa 64 token mới, Tesla T4.</p>
+    <p>Hai nhánh dùng cùng trọng số và decoder prefix. Nhánh không ngữ cảnh nhận EOS với attention mask bằng 1. Guarded CAD dùng legal token mask và ngưỡng contextual plausibility.</p>
+    <p>Attention là lát cắt đo được. Cây beam dùng các mở rộng hữu hạn top-2×beam đã được xét. Các liên kết attention không biểu thị tác động nhân quả.</p>
+    <p>Phần trăm được tính từ log-probability đã ghi. Thanh và vị trí nội suy để thể hiện chuyển động. Factuality chưa được chấm cho hai ví dụ.</p>
+  </dialog>
+  <script id="trace-data" type="application/json">TRACE_JSON</script>
+  <script>/* SCRIPT */</script>
+</body>
+</html>

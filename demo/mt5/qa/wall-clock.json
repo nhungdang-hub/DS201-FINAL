@@ -1,0 +1,38 @@
+{
+  "stages": [
+    [
+      "Read",
+      0
+    ],
+    [
+      "Encode",
+      4185
+    ],
+    [
+      "Challenge",
+      6918
+    ],
+    [
+      "Contrast",
+      10047
+    ],
+    [
+      "Defend",
+      13353
+    ],
+    [
+      "Decide",
+      17569
+    ],
+    [
+      "Reveal",
+      30197
+    ]
+  ],
+  "errors": [],
+  "first_raf_ms": 761,
+  "finished_at_ms": 32494,
+  "requests": [],
+  "playback_elapsed_ms": 31733,
+  "html_sha256": "22fa8e043fa1b2ad242b6b639a77dcaf3b9a7e433a05a8f0180a7765b4742603"
+}
