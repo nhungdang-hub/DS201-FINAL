@@ -1,0 +1,11 @@
+{
+  "split": "validation",
+  "n_samples": 3000,
+  "max_source_length": 768,
+  "truncated_samples": 2584,
+  "truncated_pct": 86.1333,
+  "mean_input_tokens": 1539.355,
+  "median_input_tokens": 1377.0,
+  "p95_input_tokens": 3122.35,
+  "max_input_tokens_observed": 7977
+}

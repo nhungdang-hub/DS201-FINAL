@@ -1,0 +1,18 @@
+i39_zip_sha256: 392211319778142f089dffb30e3cfe31e135f567af0b580532b6e1a04a9e2134
+i42_zip_sha256: 32b1628f1571bd975dafaef803a366cc85e16ab0c947658f987df76a1cbae090
+pilot:
+  G01: {alpha: 0.0, legal_mask: true, plausibility_beta: null}
+  G02: {alpha: 0.0, legal_mask: true, plausibility_beta: 0.1}
+  G03: {alpha: 0.25, legal_mask: true, plausibility_beta: null}
+  G04: {alpha: 0.25, legal_mask: true, plausibility_beta: 0.1}
+  G05: {alpha: 0.5, legal_mask: true, plausibility_beta: 0.1}
+suppress_unk: true
+save_every: 5
+diagnostic_cases:
+  - {method: CAD3, id: vnexpress_4796735, step: 20, token: 250094}
+  - {method: CAD3, id: tuoitre_100260730114204703, step: 41, token: 250079}
+  - {method: CAD4, id: "dantri:20260930122559509", step: 47, token: 250094}
+  - {method: CAD4, id: tuoitre_100260729161550075, step: 37, token: 250079}
+  - {method: CAD4, id: tuoitre_10026110615310925, step: 36, token: 7576}
+bootstrap: {iterations: 10000, seed: 42}
+primary_rouge_l_threshold: 0.2

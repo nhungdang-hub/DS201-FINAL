@@ -1,0 +1,57 @@
+{
+  "assignment": "I48A",
+  "status": "OVERLAY_READY_CPU_PARTIAL_QA",
+  "base_commit": "9327177ad90febee962ea7850ea3ebb7ed45922e",
+  "remote_tree_truncated": false,
+  "remote_path_conflicts": 0,
+  "direct_cpu_tests": {
+    "passed": 15,
+    "failed": 0,
+    "command": "python -m pytest -q tests/integration/test_decoding_integration.py tests/contrastive_decoding/test_validation.py"
+  },
+  "synthetic_decoder_tests": {
+    "passed": 36,
+    "failed": 0,
+    "deselected_guarded_hf": 2,
+    "method": "temporary import-only shim for unavailable transformers.modeling_outputs.BaseModelOutput that raises if instantiated; v1 synthetic test functions extracted via AST without HF fixtures; original v2 guarded synthetic and visualization tests executed; source files unmodified"
+  },
+  "initial_combined_collection": "BLOCKED: transformers missing, two collection errors",
+  "inventory_recheck": {
+    "status": "PASS",
+    "byte_identical": [
+      "I44A_AUDIT.json",
+      "full_validation_baseline.csv",
+      "pilot_inventory.csv"
+    ],
+    "command": "python scripts/mt5/verify_i44a_inventory.py --artifacts <private archives> --output <temporary audit directory>"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0",
+    "transformers": "not installed",
+    "datasets": "not installed",
+    "bert_score": "not installed"
+  },
+  "not_run": [
+    "full repository regression (remote clone unavailable in container)",
+    "actual Hugging Face adapter/tiny-model tests",
+    "checkpoint/GPU inference",
+    "BERTScore model inference",
+    "PowerShell native Windows execution",
+    "final test inference"
+  ],
+  "publication_exclusions": [
+    "model weights/checkpoint archive",
+    "raw pilot and validation predictions",
+    "per-example BERTScore",
+    "answer key and annotation sheets",
+    "pilot ID files",
+    "detailed I42B diagnostic report and original test report with diagnostic IDs",
+    "full trace archive",
+    "old demos and duplicate prototypes",
+    "private Drive file ID and public notebook outputs"
+  ],
+  "github_write_performed": false
+}

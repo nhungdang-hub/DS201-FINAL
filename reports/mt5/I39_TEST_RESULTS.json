@@ -1,0 +1,108 @@
+{
+  "assignment": "I39",
+  "date_ict": "2026-12-26",
+  "repository": "nhungdang-hub/DS201-FINAL",
+  "repository_head": "385709a79d8f6a46c183f729595c12e8f512dd2c",
+  "status": "CPU_PASS_I29_GPU_PREFLIGHT_PENDING",
+  "cpu_environment": {
+    "system": "Linux",
+    "python": "3.12.16",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.6",
+    "sentencepiece": "0.2.2",
+    "pytest": "8.4.2",
+    "protobuf": "6.33.6",
+    "cuda_available": false
+  },
+  "full_regression": {
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest -q -rs",
+    "passed": 155,
+    "failed": 0,
+    "skipped": 0,
+    "i39_passed": 33,
+    "pre_existing_passed": 122,
+    "i39_cases": [
+      "test_alpha_zero_logits_are_exact",
+      "test_alpha_zero_matches_hf_cached_generate[1-8-1.0-False-mt5-7]",
+      "test_alpha_zero_matches_hf_cached_generate[1-8-1.0-False-mt5-11]",
+      "test_alpha_zero_matches_hf_cached_generate[1-8-1.0-False-mt5-32]",
+      "test_alpha_zero_matches_hf_cached_generate[1-8-1.0-False-t5-7]",
+      "test_alpha_zero_matches_hf_cached_generate[3-1-1.0-True-mt5-7]",
+      "test_alpha_zero_matches_hf_cached_generate[3-1-1.0-True-mt5-11]",
+      "test_alpha_zero_matches_hf_cached_generate[3-1-1.0-True-mt5-32]",
+      "test_alpha_zero_matches_hf_cached_generate[3-1-1.0-True-t5-7]",
+      "test_alpha_zero_matches_hf_cached_generate[3-8-1.0-True-mt5-7]",
+      "test_alpha_zero_matches_hf_cached_generate[3-8-1.0-True-mt5-11]",
+      "test_alpha_zero_matches_hf_cached_generate[3-8-1.0-True-mt5-32]",
+      "test_alpha_zero_matches_hf_cached_generate[3-8-1.0-True-t5-7]",
+      "test_alpha_zero_matches_hf_cached_generate[3-8-0.4-False-mt5-7]",
+      "test_alpha_zero_matches_hf_cached_generate[3-8-0.4-False-mt5-11]",
+      "test_alpha_zero_matches_hf_cached_generate[3-8-0.4-False-mt5-32]",
+      "test_alpha_zero_matches_hf_cached_generate[3-8-0.4-False-t5-7]",
+      "test_empty_encoder_input_mask_prefix_and_reuse",
+      "test_contrast_changes_greedy_and_trace_is_normalized",
+      "test_beam_parent_reorder_and_same_prefix",
+      "test_length_penalty_changes_final_winner_and_counts_eos",
+      "test_max_new_tokens_without_forced_eos[1]",
+      "test_max_new_tokens_without_forced_eos[3]",
+      "test_stability_with_large_logits_and_reject_nonfinite",
+      "test_reference_free_deterministic_api",
+      "test_gru_style_suppression_applies_after_logit_contrast",
+      "test_beam_ranking_is_invariant_to_per_prefix_logit_offsets",
+      "test_validation_audit_preserves_exact_pilot_order",
+      "test_validation_audit_rejects_changed_field[text]",
+      "test_validation_audit_rejects_changed_field[summary]",
+      "test_validation_audit_rejects_changed_field[source]",
+      "test_validation_audit_rejects_changed_pilot_order",
+      "test_validation_audit_rejects_test_split"
+    ]
+  },
+  "dataset_audit": {
+    "dataset": "hnhung/DS201",
+    "split": "validation",
+    "baseline_revision": "f893f4ada30aae3c915e07a8330ed96ab06e0848",
+    "group_revision": "42856650cd0293317bae6345b7574950a92ba929",
+    "validation_rows_per_revision": [
+      3000,
+      3000
+    ],
+    "validation_file_sha256": [
+      "49e3137bb28f985e2f89fc38fc402b4238abe927c302a3ed1aac8ffac728efd3",
+      "49e3137bb28f985e2f89fc38fc402b4238abe927c302a3ed1aac8ffac728efd3"
+    ],
+    "full_validation_id_order_sha256": "984f770d7a77decf7bea438397c48d5d54dcfc50fadc731e5f03de23869f4473",
+    "pilot_ids_checked": 300,
+    "pilot_id_order_sha256": "4cf130e2766f3b757a0ddedd64a6a60de2b5187a98caf8b3df0e865c2b501fd4",
+    "pilot_field_mismatch_counts": {
+      "id": 0,
+      "text": 0,
+      "summary": 0,
+      "source": 0
+    },
+    "pilot_source_counts": {
+      "tuoitre": 102,
+      "dantri": 92,
+      "vnexpress": 106
+    },
+    "baseline_pilot_sha256": "643008f209807ebbce5d3e9ea43801fd00b8ac2b88fe3a2eed7b3eb03643d176",
+    "pilot_baseline_equal_to_common_decoding_v4_beam_3": true,
+    "pilot_ids_file_sha256": "5bfd7c6b8c9876ddfb25e4232d979b0d2fdcb064333991e7b2475a0c1d6d2e51",
+    "full_validation_bytes_identical": true
+  },
+  "other_checks": {
+    "dataset_hub_download_path": "PASS for both pinned validation files through hf_hub_download",
+    "notebook_validation": "PASS nbformat schema and transformed code cells compiled",
+    "notebook_orchestration_synthetic_cpu": "PASS preflight, interruption, resume and five JSONL outputs",
+    "gru_guide_synthetic_cpu": "PASS raw-ID greedy equivalence with the repository Seq2SeqGRU",
+    "historical_v4_beam3_rows_checked": 300
+  },
+  "pending": {
+    "i29_checkpoint_gpu_preflight": "NOT_RUN; no CUDA device or frozen I32 model archive in execution workspace",
+    "i29_cad_validation_pilot": "NOT_RUN; requires a passing I29 GPU preflight",
+    "vit5_real_checkpoint_equivalence": "NOT_RUN",
+    "gru_real_checkpoint_equivalence": "NOT_RUN",
+    "cad_decoder_cache_equivalence": "NOT_APPLICABLE; recompute-prefix implementation",
+    "quality_and_latency_claims": "NO PILOT MEASUREMENTS"
+  },
+  "test_split_accessed": false
+}

@@ -1,0 +1,4 @@
+﻿beam,n_samples,rouge1,rouge2,rougeL,avg_inference_time_ms,median_inference_time_ms,p95_inference_time_ms,avg_generated_words,avg_generated_tokens,pct_hit_max_len,pct_empty,n_underscore,n_special_token,sha256
+1,3000,29.3887,16.537,26.4059,650.09,622.253,978.284,13.235,28.655,0.133,0.0,0,0,38c2fbd0ddc1d6d7981271dc78da68912fd8fa16426645732d3a2fd72edaed12
+3,3000,31.1273,18.0289,28.0204,683.194,663.927,987.234,12.801,26.995,0.0,0.0,0,0,6576d7504fbd832a83f3ce2a61306947ed6f7369a12c4cc10802557fac13177b
+5,3000,31.2725,18.267,28.2004,728.181,708.409,1016.193,12.771,26.882,0.0,0.0,0,0,c8fe3eab06faa6fbb88cba3cd2b40c0b061b04e3edfef91e6be6624dde91e3ea
