@@ -149,7 +149,7 @@ function mountRead(d) {
         <div class="tensor-note">Token ID → vector<br><span>${CHECKPOINT.tokenizer_length.toLocaleString("vi-VN")} mục tokenizer</span></div>
       </div>
     </div>
-    <div class="notation"><i class="key green"></i>Câu IS4a giữ lại <span>·</span> Thanh budget chạy tới số token thật. Lát IS0 ở bên phải dùng trong các cảnh CAD.</div>
+    <div class="notation"><i class="key green"></i>IS4a là nhánh trong trace validation lịch sử, không phải cấu hình final test. Final test dùng IS0 chính và IS1b ablation. <span>·</span> Lát IS0 dùng trong các cảnh CAD.</div>
     <dialog class="dialog" id="readInspector"><form method="dialog"><button>Đóng</button></form>
       <h3 id="inspectTitle"></h3><div id="inspectText" class="inspect-text"></div>
     </dialog>
@@ -793,12 +793,12 @@ function mountReveal(d) {
   scene(`
     ${figure("7.1", "Mẫu tiêu đề sinh · dấu vết token · bảng đối chiếu", d.case_id)}
     <div class="specimen">
-      <div class="specimen-meta"><span>Generated headline specimen · Guarded stress CAD</span>
+      <div class="specimen-meta"><span>Diagnostic output · Guarded stress CAD · không phải cấu hình final</span>
         <span>${featured.frames.length} frame · ${esc(featured.result.stop_reason.toUpperCase())} · cumulative log p ${fmt(featured.result.cumulative_logprob)}</span></div>
       <h3 id="featuredHeadline">${headlineChunks(featured.prediction).map(word => `<span>${esc(word)}</span>`).join("")}</h3>
       <div id="reference">Tham chiếu · ${esc(d.reference)}</div>
     </div>
-    <div class="provenance-heading"><span>Token sinh · Guarded stress CAD</span><span>${generated.length} token IDs gồm EOS</span></div>
+    <div class="provenance-heading"><span>Token sinh · Guarded stress CAD (diagnostic)</span><span>${generated.length} token IDs gồm EOS</span></div>
     <div class="token-provenance">
       ${spans.map(({from,to,text}) => `<div class="token-span"><strong>${esc(text)}</strong><span>Vị trí ${from}–${to}</span></div>`).join("")}
       <div class="token-span guard-outcome"><strong>× ${esc(label(candidate.token_id))}</strong><span>Guard · step ${frame.step} · ${formatProb(prob(candidate.fused_logprob))} → ${formatProb(prob(candidate.guarded_logprob))}</span></div>
@@ -950,6 +950,7 @@ on("play", () => state.playing ? pause() : start());
 on("reset", reset);
 on("prev", () => navigate(state.stage - 1));
 on("next", () => navigate(state.stage + 1));
+on("results", () => { pause(); $("resultsDialog").showModal(); });
 on("about", () => { pause(); $("dialog").showModal(); });
 $("speed").onchange = event => { state.rate = Number(event.target.value); };
 $("case").onchange = event => {
