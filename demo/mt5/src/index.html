@@ -31,6 +31,7 @@
           <option value="1.5">1.5×</option>
           <option value="2">2×</option>
         </select>
+        <button id="results" aria-haspopup="dialog">Kết quả test</button>
         <button id="about" aria-label="Về dữ liệu">ⓘ</button>
         <span id="status" class="status">● Offline replay</span>
       </div>
@@ -56,11 +57,48 @@
   <dialog class="dialog" id="dialog">
     <form method="dialog"><button>Đóng</button></form>
     <h3>Về dữ liệu và phương pháp</h3>
-    <p>Replay của 12 lượt inference trên hai bài validation ngoài pilot factuality. Checkpoint I29, beam width 3, tối đa 64 token mới, Tesla T4.</p>
-    <p>Hai nhánh dùng cùng trọng số và decoder prefix. Nhánh không ngữ cảnh nhận EOS với attention mask bằng 1. Guarded CAD dùng legal token mask và ngưỡng contextual plausibility.</p>
+    <p>Đây là recorded inference replay của 12 lượt inference (2 bài validation × 6 cấu hình), không phải live inference. Hai bài là case study để giải thích cơ chế, không đại diện toàn bộ validation/test. Checkpoint I29, beam width 3, tối đa 64 token mới, Tesla T4.</p>
+    <p>Hai nhánh dùng cùng trọng số và decoder prefix. Nhánh không ngữ cảnh nhận EOS với attention mask bằng 1. Guarded CAD dùng legal token mask và ngưỡng contextual plausibility. “Guarded stress CAD” là cấu hình chẩn đoán, không phải cấu hình final test.</p>
+    <p>Trace I46H có nhánh IS4a từ giai đoạn khảo sát validation trước. Final test sau đó dùng IS0 làm chính và IS1b làm ablation; CAD không được sử dụng. Chọn “Kết quả test” để xem số liệu tổng hợp từ artifact riêng, không phải metric của 12 replay runs.</p>
     <p>Attention là lát cắt đo được. Cây beam dùng các mở rộng hữu hạn top-2×beam đã được xét. Các liên kết attention không biểu thị tác động nhân quả.</p>
     <p>Phần trăm được tính từ log-probability đã ghi. Thanh và vị trí nội suy để thể hiện chuyển động. Factuality chưa được chấm cho hai ví dụ.</p>
   </dialog>
+
+  <dialog class="dialog evidence-dialog" id="resultsDialog">
+    <form method="dialog"><button>Đóng</button></form>
+    <h3>Kết quả đánh giá cuối</h3>
+    <p class="evidence-lead">Các số liệu dưới đây lấy từ các artifact đánh giá tổng hợp riêng. Chúng không được tính từ 12 lượt replay trong demo.</p>
+    <section class="evidence-section">
+      <h4>CAD · quyết định trên validation</h4>
+      <p>Với α = 0,10, ROUGE-L tăng từ <strong>28,0204</strong> lên <strong>28,1312</strong>; Δ = <strong>+0,1108</strong>, CI 95% [−0,2075; +0,4357]. Mức tăng thấp hơn ngưỡng 0,2 và khoảng tin cậy chứa 0. Latency quan sát được khoảng 1,94× trong các phiên GPU riêng. CAD vì vậy không được đưa vào final test.</p>
+    </section>
+    <section class="evidence-section">
+      <h4>IS0 vs IS1b · test 3.000 bài</h4>
+      <div class="evidence-table-wrap">
+        <table class="evidence-table">
+          <thead><tr><th>Metric</th><th>IS0 · main</th><th>IS1b · ablation</th><th>Δ IS1b − IS0</th><th>CI 95%</th></tr></thead>
+          <tbody>
+            <tr><th>ROUGE-1</th><td>30,6771</td><td>30,7122</td><td>+0,0351</td><td>[−0,4056; +0,4704]</td></tr>
+            <tr><th>ROUGE-2</th><td>17,7560</td><td>17,9319</td><td>+0,1760</td><td>[−0,1884; +0,5326]</td></tr>
+            <tr><th>ROUGE-L</th><td>27,7567</td><td>27,8627</td><td>+0,1060</td><td>[−0,3045; +0,5165]</td></tr>
+            <tr><th>BERTScore</th><td>75,3106</td><td>75,3247</td><td>+0,0141</td><td>[−0,1160; +0,1439]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Paired bootstrap 10.000 lần, seed 42. Tất cả khoảng tin cậy đều chứa 0. IS0 được giữ làm cấu hình chính; IS1b là nhánh ablation. Factuality chưa được đánh giá trên test.</p>
+    </section>
+    <section class="evidence-section">
+      <h4>Phạm vi và cách đọc demo</h4>
+      <p>Demo là recorded inference replay: 2 bài validation × 6 cấu hình = 12 lượt inference thật. Các case phục vụ phân tích cơ chế, không đại diện cho toàn bộ validation/test và không phải live inference. Trace I46H có nhánh IS4a từ giai đoạn khảo sát trước; final test sau đó dùng IS0 và IS1b, không dùng CAD.</p>
+      <p>“Guarded stress CAD” là cấu hình chẩn đoán failure mechanism, không phải cấu hình được chọn cho final test. Hai case trong replay chưa có nhãn factuality và không được dùng để kết luận chất lượng tổng quát.</p>
+    </section>
+    <section class="evidence-section">
+      <h4>Nguồn phương pháp</h4>
+      <p>CAD được tham khảo từ Shi et al., <em>Trusting Your Evidence: Hallucinate Less with Context-aware Decoding</em>, NAACL 2024. Phần đóng góp triển khai của TV2 là adaptation cho mT5-small, custom beam-aware decoder, Guarded CAD, kiểm chứng và phân tích thực nghiệm; không tuyên bố phát minh phương pháp CAD.</p>
+      <p class="evidence-url">https://aclanthology.org/2024.naacl-short.69/</p>
+    </section>
+  </dialog>
+
   <script id="trace-data" type="application/json">TRACE_JSON</script>
   <script>/* SCRIPT */</script>
 </body>
