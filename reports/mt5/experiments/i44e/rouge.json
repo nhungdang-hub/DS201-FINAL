@@ -1,0 +1,403 @@
+{
+  "split": "validation",
+  "alpha": 0.1,
+  "n": 3000,
+  "reused_i42d": 300,
+  "new_predictions": 2700,
+  "groups": {
+    "full_validation": {
+      "n": 3000,
+      "baseline": {
+        "n_samples": 3000,
+        "rouge1": 31.1273,
+        "rouge2": 18.0289,
+        "rougeL": 28.0204,
+        "avg_inference_time_ms": 683.194,
+        "median_inference_time_ms": 663.927,
+        "p95_inference_time_ms": 987.234,
+        "avg_generated_words": 12.801,
+        "avg_generated_tokens": 26.995,
+        "pct_hit_max_len": 0.0,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "low_alpha": {
+        "n_samples": 3000,
+        "rouge1": 31.2422,
+        "rouge2": 18.0601,
+        "rougeL": 28.1312,
+        "avg_inference_time_ms": 1326.917,
+        "median_inference_time_ms": 1283.483,
+        "p95_inference_time_ms": 1959.182,
+        "avg_generated_words": 13.034,
+        "avg_generated_tokens": 27.15,
+        "pct_hit_max_len": 0.033,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "contrasts": {
+        "rouge1": {
+          "delta": 0.11493102115484191,
+          "ci95": [
+            -0.23185636586307018,
+            0.47181162555940004
+          ],
+          "wins": 715,
+          "ties": 1561,
+          "losses": 724
+        },
+        "rouge2": {
+          "delta": 0.031130404483981314,
+          "ci95": [
+            -0.2540505348876988,
+            0.3160927965044152
+          ],
+          "wins": 597,
+          "ties": 1799,
+          "losses": 604
+        },
+        "rougeL": {
+          "delta": 0.11080207839096169,
+          "ci95": [
+            -0.20748930197360527,
+            0.43569932126154765
+          ],
+          "wins": 705,
+          "ties": 1575,
+          "losses": 720
+        }
+      }
+    },
+    "new_2700": {
+      "n": 2700,
+      "baseline": {
+        "n_samples": 2700,
+        "rouge1": 31.1639,
+        "rouge2": 18.0198,
+        "rougeL": 28.0647,
+        "avg_inference_time_ms": 681.886,
+        "median_inference_time_ms": 663.927,
+        "p95_inference_time_ms": 979.361,
+        "avg_generated_words": 12.798,
+        "avg_generated_tokens": 26.996,
+        "pct_hit_max_len": 0.0,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "low_alpha": {
+        "n_samples": 2700,
+        "rouge1": 31.1511,
+        "rouge2": 17.9628,
+        "rougeL": 28.0722,
+        "avg_inference_time_ms": 1322.806,
+        "median_inference_time_ms": 1282.663,
+        "p95_inference_time_ms": 1956.33,
+        "avg_generated_words": 13.015,
+        "avg_generated_tokens": 27.127,
+        "pct_hit_max_len": 0.0,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "contrasts": {
+        "rouge1": {
+          "delta": -0.01278279301020674,
+          "ci95": [
+            -0.3783809251100247,
+            0.35964988878875304
+          ],
+          "wins": 633,
+          "ties": 1415,
+          "losses": 652
+        },
+        "rouge2": {
+          "delta": -0.05695717822643427,
+          "ci95": [
+            -0.3470409601537031,
+            0.24497860698593749
+          ],
+          "wins": 526,
+          "ties": 1635,
+          "losses": 539
+        },
+        "rougeL": {
+          "delta": 0.007488260998218034,
+          "ci95": [
+            -0.3229503243047835,
+            0.3501933923862825
+          ],
+          "wins": 622,
+          "ties": 1431,
+          "losses": 647
+        }
+      }
+    },
+    "untouched_by_cad_development": {
+      "n": 2398,
+      "baseline": {
+        "n_samples": 2398,
+        "rouge1": 31.2753,
+        "rouge2": 18.1635,
+        "rougeL": 28.1582,
+        "avg_inference_time_ms": 681.73,
+        "median_inference_time_ms": 664.178,
+        "p95_inference_time_ms": 978.405,
+        "avg_generated_words": 12.786,
+        "avg_generated_tokens": 26.935,
+        "pct_hit_max_len": 0.0,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "low_alpha": {
+        "n_samples": 2398,
+        "rouge1": 31.3537,
+        "rouge2": 18.1776,
+        "rougeL": 28.243,
+        "avg_inference_time_ms": 1325.783,
+        "median_inference_time_ms": 1283.694,
+        "p95_inference_time_ms": 1964.715,
+        "avg_generated_words": 13.0,
+        "avg_generated_tokens": 27.089,
+        "pct_hit_max_len": 0.0,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "contrasts": {
+        "rouge1": {
+          "delta": 0.0784632265032106,
+          "ci95": [
+            -0.30159936659095665,
+            0.4665570077882577
+          ],
+          "wins": 569,
+          "ties": 1264,
+          "losses": 565
+        },
+        "rouge2": {
+          "delta": 0.014127908613359623,
+          "ci95": [
+            -0.2978644602475638,
+            0.33410793821418
+          ],
+          "wins": 474,
+          "ties": 1459,
+          "losses": 465
+        },
+        "rougeL": {
+          "delta": 0.08477849522030736,
+          "ci95": [
+            -0.26661930932330885,
+            0.44614242805169324
+          ],
+          "wins": 551,
+          "ties": 1277,
+          "losses": 570
+        }
+      }
+    },
+    "i42d": {
+      "n": 300,
+      "baseline": {
+        "n_samples": 300,
+        "rouge1": 30.7976,
+        "rouge2": 18.1115,
+        "rougeL": 27.6215,
+        "avg_inference_time_ms": 694.964,
+        "median_inference_time_ms": 666.218,
+        "p95_inference_time_ms": 1043.132,
+        "avg_generated_words": 12.833,
+        "avg_generated_tokens": 26.99,
+        "pct_hit_max_len": 0.0,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "low_alpha": {
+        "n_samples": 300,
+        "rouge1": 32.062,
+        "rouge2": 18.9354,
+        "rougeL": 28.6622,
+        "avg_inference_time_ms": 1363.913,
+        "median_inference_time_ms": 1312.361,
+        "p95_inference_time_ms": 1969.182,
+        "avg_generated_words": 13.2,
+        "avg_generated_tokens": 27.36,
+        "pct_hit_max_len": 0.333,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "contrasts": {
+        "rouge1": {
+          "delta": 1.2643553486402797,
+          "ci95": [
+            0.19661135230166624,
+            2.3284557831069175
+          ],
+          "wins": 82,
+          "ties": 146,
+          "losses": 72
+        },
+        "rouge2": {
+          "delta": 0.8239186488777217,
+          "ci95": [
+            -0.004307849259600304,
+            1.6698708771308262
+          ],
+          "wins": 71,
+          "ties": 164,
+          "losses": 65
+        },
+        "rougeL": {
+          "delta": 1.0406264349256544,
+          "ci95": [
+            0.056730346445906334,
+            2.0386083320165342
+          ],
+          "wins": 83,
+          "ties": 144,
+          "losses": 73
+        }
+      }
+    },
+    "original_pilot": {
+      "n": 300,
+      "baseline": {
+        "n_samples": 300,
+        "rouge1": 30.2235,
+        "rouge2": 16.7982,
+        "rougeL": 27.2766,
+        "avg_inference_time_ms": 682.907,
+        "median_inference_time_ms": 662.018,
+        "p95_inference_time_ms": 980.096,
+        "avg_generated_words": 12.89,
+        "avg_generated_tokens": 27.487,
+        "pct_hit_max_len": 0.0,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "low_alpha": {
+        "n_samples": 300,
+        "rouge1": 29.5073,
+        "rouge2": 16.1881,
+        "rougeL": 26.6858,
+        "avg_inference_time_ms": 1298.637,
+        "median_inference_time_ms": 1257.663,
+        "p95_inference_time_ms": 1860.185,
+        "avg_generated_words": 13.11,
+        "avg_generated_tokens": 27.4,
+        "pct_hit_max_len": 0.0,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "contrasts": {
+        "rouge1": {
+          "delta": -0.7162538349668314,
+          "ci95": [
+            -1.811541395199695,
+            0.380902202846815
+          ],
+          "wins": 64,
+          "ties": 150,
+          "losses": 86
+        },
+        "rouge2": {
+          "delta": -0.6101590715027481,
+          "ci95": [
+            -1.5703432978814849,
+            0.3594080506768466
+          ],
+          "wins": 52,
+          "ties": 175,
+          "losses": 73
+        },
+        "rougeL": {
+          "delta": -0.5907879033298419,
+          "ci95": [
+            -1.5673249073702313,
+            0.38298915491537133
+          ],
+          "wins": 71,
+          "ties": 153,
+          "losses": 76
+        }
+      }
+    },
+    "demo": {
+      "n": 2,
+      "baseline": {
+        "n_samples": 2,
+        "rouge1": 38.6946,
+        "rouge2": 28.9189,
+        "rougeL": 34.1492,
+        "avg_inference_time_ms": 715.095,
+        "median_inference_time_ms": 715.095,
+        "p95_inference_time_ms": 919.125,
+        "avg_generated_words": 13.5,
+        "avg_generated_tokens": 26.5,
+        "pct_hit_max_len": 0.0,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "low_alpha": {
+        "n_samples": 2,
+        "rouge1": 34.7985,
+        "rouge2": 26.6112,
+        "rougeL": 31.2271,
+        "avg_inference_time_ms": 1379.248,
+        "median_inference_time_ms": 1379.248,
+        "p95_inference_time_ms": 1503.992,
+        "avg_generated_words": 16.5,
+        "avg_generated_tokens": 31.5,
+        "pct_hit_max_len": 0.0,
+        "pct_empty": 0.0,
+        "n_underscore": 0,
+        "n_special_token": 0
+      },
+      "contrasts": {
+        "rouge1": {
+          "delta": -3.8961038961038974,
+          "ci95": [
+            -7.792207792207795,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 1
+        },
+        "rouge2": {
+          "delta": -2.307692307692308,
+          "ci95": [
+            -4.615384615384616,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 1
+        },
+        "rougeL": {
+          "delta": -2.922077922077922,
+          "ci95": [
+            -5.844155844155844,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 1
+        }
+      }
+    }
+  },
+  "factuality": "not evaluated",
+  "latency_note": "Historical baseline and CAD runs are separate sessions; not a controlled benchmark.",
+  "scope_note": "Untouched by CAD development only; this validation set was used during original model selection. Never test.",
+  "proposed_gate_rouge": false
+}

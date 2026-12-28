@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "manifest_entries": {
+    "I45B_manifest": 16,
+    "I45C_manifest": 23
+  },
+  "records_per_branch": 3000,
+  "matching_ids_references_sources": 3000,
+  "dataset_manifest_equal": true,
+  "generation_config_equal": true,
+  "checkpoint_hashes_equal": true,
+  "truncation_flags_equal": true,
+  "selected_token_budget_pass": 3000,
+  "nontruncated_headline_identity": 365,
+  "rouge_and_summary_recomputed": true,
+  "paired_bootstrap_recomputed": 12,
+  "bert_scores_reaggregated_not_model_rerun": true,
+  "original_zip_sha256": {
+    "TV2_I45B_FINAL_TEST_RESULTS.zip": "e55795010add0c38e804197a3ad560c8156142a99214535b7d47ba4d731c2f6a",
+    "TV2_I45C_IS1B_TEST_RESULTS.zip": "e76ef71a339b8beab053c1043f79e0304f7b76d5597574212159e4e297bf7fb7"
+  },
+  "evaluator_sha256": "097a8f031634ed6aeff55a7f7306504d627ca788f646aa983653a03d3f4f8150",
+  "limitations": [
+    "No independent GPU replay or dataset download; checkpoint and dataset identity checked using saved manifests.",
+    "Factuality not evaluated on test; validation report has AI-assisted annotation.",
+    "Latency from separate sessions; not controlled benchmark.",
+    "Group-wide freeze chronology not independently verified."
+  ]
+}

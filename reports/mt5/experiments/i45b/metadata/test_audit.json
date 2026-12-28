@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "records": 3000,
+  "unique_ids": 3000,
+  "prediction_sha256": "8b07a4c7fb00f0af40fdfce3a963f621f0c7de0e8016196c816f81b8b4363f1b",
+  "checkpoint_zip_sha256": "467c349cfe30f38194978642d08487f25da54f22a1f0e3652eb304cbf404f8f1",
+  "test_id_sha256": "a20f1325324fba8f63e98ccc314835e757d83ee419cb46714002f86cdc818ab8",
+  "rouge_scored": true,
+  "factuality": "not evaluated"
+}

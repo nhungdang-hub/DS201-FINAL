@@ -1,0 +1,19 @@
+{
+  "status": "COMPLETE",
+  "n": 3000,
+  "baseline": 75.3106317952474,
+  "IS1b": 75.32468836339315,
+  "hash": "bert-base-multilingual-cased_L9_no-idf_version=0.3.12(hug_trans=4.57.6)",
+  "package_version": "0.3.13",
+  "model": "bert-base-multilingual-cased",
+  "layer": 9,
+  "idf": false,
+  "rescale_with_baseline": false,
+  "use_fast_tokenizer": false,
+  "baseline_recomputed": true,
+  "baseline_old_mean": 75.31063168334961,
+  "baseline_recompute_max_abs_drift": 3.0517578125e-05,
+  "prediction_sha256": "ce998dc7879e363580fe9d9e5ad5907942de3ed424867b5e3502d139deea01b2",
+  "baseline_prediction_sha256": "8b07a4c7fb00f0af40fdfce3a963f621f0c7de0e8016196c816f81b8b4363f1b",
+  "factuality": "not evaluated"
+}

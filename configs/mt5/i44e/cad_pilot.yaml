@@ -1,0 +1,49 @@
+dataset:
+  id: hnhung/DS201
+  split: validation
+  baseline_revision: f893f4ada30aae3c915e07a8330ed96ab06e0848
+  group_revision: 42856650cd0293317bae6345b7574950a92ba929
+  validation_rows: 3000
+  validation_file_sha256: 49e3137bb28f985e2f89fc38fc402b4238abe927c302a3ed1aac8ffac728efd3
+  validation_order_sha256: 984f770d7a77decf7bea438397c48d5d54dcfc50fadc731e5f03de23869f4473
+  pilot_rows: 2700
+  pilot_id_order_sha256: 3d8112e52e031e33aea0a48b15158d54a204dbc1445bd6afed8aa117f5455c7b
+  baseline_pilot_sha256: ff1590bd2a5a39f9f5a8b7baaae1f0a12ffd0919008e702f83c8cf2a75ecdb6a
+model:
+  id: google/mt5-small
+  checkpoint: I29 length_768_seed_42 epoch 5
+  checkpoint_zip_sha256: 467c349cfe30f38194978642d08487f25da54f22a1f0e3652eb304cbf404f8f1
+  parameters: 300176768
+  seed: 42
+  best_epoch: 5
+  tokenizer: T5Tokenizer
+  tokenizer_legacy: true
+  tokenizer_length: 250100
+  model_vocab_size: 250112
+  task_prefix: ''
+  truncation_side: right
+  pad_token_id: 0
+  eos_token_id: 1
+  unk_token_id: 2
+  decoder_start_token_id: 0
+  max_input_tokens: 768
+generation:
+  beam_size: 3
+  max_new_tokens: 64
+  length_penalty: 1.0
+  early_stopping: true
+  do_sample: false
+  forced_eos_token_id: null
+  precision: fp32
+  batch_size: 1
+  decoder_cache: false
+  baseline_decoder_cache: true
+versions:
+  transformers: 4.57.6
+  sentencepiece: 0.2.2
+preflight:
+  rows_per_truncation_group: 6
+  trace_top_k: 5
+  warmup_samples: 5
+pilot_alpha:
+  CAD_LOW_010: 0.1

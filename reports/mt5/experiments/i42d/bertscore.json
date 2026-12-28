@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "baseline": 75.24656424919765,
+  "low_alpha": 75.6342808008194,
+  "delta": 0.38771655162175495,
+  "ci95": [
+    0.055208695431550346,
+    0.7327004740635553
+  ],
+  "hash": "bert-base-multilingual-cased_L9_no-idf_version=0.3.12(hug_trans=4.57.6)",
+  "model": "bert-base-multilingual-cased",
+  "layer": 9,
+  "gate_bert": true,
+  "gate_automatic": true,
+  "factuality": "not evaluated",
+  "interpretation": "Automatic metric gate only; not evidence of factuality or final method approval."
+}

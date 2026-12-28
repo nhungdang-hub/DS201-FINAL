@@ -1,0 +1,94 @@
+{
+  "status": "COMPLETE",
+  "model": "bert-base-multilingual-cased",
+  "layer": 9,
+  "hash": "bert-base-multilingual-cased_L9_no-idf_version=0.3.12(hug_trans=4.57.6)",
+  "package_version": "0.3.13",
+  "idf": false,
+  "rescale_with_baseline": false,
+  "use_fast_tokenizer": false,
+  "historical_max_abs_difference_points": 2.384185791015625e-05,
+  "note": "Both full arms recomputed together. Historical values are diagnostic only.",
+  "groups": {
+    "full_validation": {
+      "n": 3000,
+      "baseline": 75.4349874953429,
+      "low_alpha": 75.45158661206564,
+      "delta": 0.016599116722742717,
+      "ci95": [
+        -0.08522992675503094,
+        0.1205944371720155
+      ],
+      "wins": 1005,
+      "ties": 919,
+      "losses": 1076
+    },
+    "new_2700": {
+      "n": 2700,
+      "baseline": 75.45592348884654,
+      "low_alpha": 75.43128728204303,
+      "delta": -0.024636206803498446,
+      "ci95": [
+        -0.13040715781626877,
+        0.08473565258361672
+      ],
+      "wins": 893,
+      "ties": 830,
+      "losses": 977
+    },
+    "untouched_by_cad_development": {
+      "n": 2398,
+      "baseline": 75.47168687445806,
+      "low_alpha": 75.48534218175298,
+      "delta": 0.013655307294926712,
+      "ci95": [
+        -0.09882748263691545,
+        0.12877066281808228
+      ],
+      "wins": 795,
+      "ties": 743,
+      "losses": 860
+    },
+    "i42d": {
+      "n": 300,
+      "baseline": 75.24656355381012,
+      "low_alpha": 75.63428058226903,
+      "delta": 0.38771702845891315,
+      "ci95": [
+        0.05520913600921631,
+        0.7327014302213987
+      ],
+      "wins": 112,
+      "ties": 89,
+      "losses": 99
+    },
+    "original_pilot": {
+      "n": 300,
+      "baseline": 75.33720686038335,
+      "low_alpha": 75.0091120004654,
+      "delta": -0.32809485991795856,
+      "ci95": [
+        -0.6538398390014966,
+        -0.01062521537144983
+      ],
+      "wins": 98,
+      "ties": 87,
+      "losses": 115
+    },
+    "demo": {
+      "n": 2,
+      "baseline": 74.36311841011047,
+      "low_alpha": 73.94575476646423,
+      "delta": -0.41736364364624023,
+      "ci95": [
+        -0.8347213268280029,
+        -5.9604644775390625e-06
+      ],
+      "wins": 0,
+      "ties": 0,
+      "losses": 2
+    }
+  },
+  "factuality": "not evaluated",
+  "proposed_gate_automatic": false
+}

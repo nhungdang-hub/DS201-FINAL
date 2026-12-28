@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "control_n_per_arm": 12,
+  "max_abs_error_points": {
+    "Baseline": 1.52587890625e-05,
+    "IS1b": 1.52587890625e-05,
+    "CAD1": 1.52587890625e-05
+  },
+  "tolerance_points": 0.05,
+  "model": "bert-base-multilingual-cased",
+  "layer": 9,
+  "hash": "bert-base-multilingual-cased_L9_no-idf_version=0.3.12(hug_trans=4.57.6)",
+  "historical_weight_revision": "not recorded"
+}

@@ -1,0 +1,164 @@
+{
+  "status": "PASS_PREPARATION_ONLY",
+  "remote_head_observed": "cd7d1ac973f8d5daedff445e09a1c1bc7671c7ac",
+  "input_sha256": {
+    "TV2_I32_VALIDATION_RESULTS.zip": "578211e370fadbd291057a81e828ca817b6cc9474d2c5f4ce06c40e8a01a8ec1",
+    "TV2_I44E_FULL_VALIDATION_RESULTS.zip": "33017eaa13e22d7d4741cc5c02814fd626ae81264a97a14effb6a35f97a60b50",
+    "TV2_I48A_SOURCE_INTEGRATION.zip": "e14a60f5a2280bd761001ac7f71c5d8489e4898e6dfed0d745dc4516af6fe71a",
+    "DS201_TV2_I36_Test_COLAB.ipynb": "569a27bc56d46dba7c335585f26c4f30dfa5ec84e903b74775f1e2f05e60d05c"
+  },
+  "checks": {
+    "I32_three_beam_records_and_hashes": "PASS",
+    "I44E_manifest_files_verified": 26,
+    "I44E_baseline_byte_match": "PASS",
+    "I44E_3000_pairs": "PASS",
+    "cohort_exclusions": "PASS",
+    "ROUGE_L_bootstrap_recomputed_groups": 5,
+    "BERTScore_bootstrap_from_saved_scores_groups": 5,
+    "model_weights_loaded": false,
+    "test_predictions_read": false,
+    "test_result_zip_found_in_mounted_artifacts": false,
+    "I36_notebook_saved_outputs": 0,
+    "GPU_run": false
+  },
+  "beam_validation": {
+    "1": {
+      "n_samples": 3000,
+      "rouge1": 29.3887,
+      "rouge2": 16.537,
+      "rougeL": 26.4059,
+      "avg_inference_time_ms": 650.09,
+      "median_inference_time_ms": 622.253,
+      "p95_inference_time_ms": 978.284,
+      "avg_generated_words": 13.235,
+      "avg_generated_tokens": 28.655,
+      "pct_hit_max_len": 0.133,
+      "pct_empty": 0.0,
+      "n_underscore": 0,
+      "n_special_token": 0
+    },
+    "3": {
+      "n_samples": 3000,
+      "rouge1": 31.1273,
+      "rouge2": 18.0289,
+      "rougeL": 28.0204,
+      "avg_inference_time_ms": 683.194,
+      "median_inference_time_ms": 663.927,
+      "p95_inference_time_ms": 987.234,
+      "avg_generated_words": 12.801,
+      "avg_generated_tokens": 26.995,
+      "pct_hit_max_len": 0.0,
+      "pct_empty": 0.0,
+      "n_underscore": 0,
+      "n_special_token": 0
+    },
+    "5": {
+      "n_samples": 3000,
+      "rouge1": 31.2725,
+      "rouge2": 18.267,
+      "rougeL": 28.2004,
+      "avg_inference_time_ms": 728.181,
+      "median_inference_time_ms": 708.409,
+      "p95_inference_time_ms": 1016.193,
+      "avg_generated_words": 12.771,
+      "avg_generated_tokens": 26.882,
+      "pct_hit_max_len": 0.0,
+      "pct_empty": 0.0,
+      "n_underscore": 0,
+      "n_special_token": 0
+    }
+  },
+  "cohort_results": {
+    "full_validation": {
+      "n": 3000,
+      "rougeL_baseline": 28.0204,
+      "rougeL_cad": 28.1312,
+      "rougeL_delta": 0.11080207839096169,
+      "rougeL_ci95": [
+        -0.20748930197360527,
+        0.43569932126154765
+      ],
+      "bertscore_baseline": 75.4349874953429,
+      "bertscore_cad": 75.45158661206564,
+      "bertscore_delta": 0.016599116722742717,
+      "bertscore_ci95": [
+        -0.08522992675503094,
+        0.1205944371720155
+      ]
+    },
+    "untouched_by_cad_development": {
+      "n": 2398,
+      "rougeL_baseline": 28.1582,
+      "rougeL_cad": 28.243,
+      "rougeL_delta": 0.08477849522030736,
+      "rougeL_ci95": [
+        -0.26661930932330885,
+        0.44614242805169324
+      ],
+      "bertscore_baseline": 75.47168687445806,
+      "bertscore_cad": 75.48534218175298,
+      "bertscore_delta": 0.013655307294926712,
+      "bertscore_ci95": [
+        -0.09882748263691545,
+        0.12877066281808228
+      ]
+    },
+    "new_2700": {
+      "n": 2700,
+      "rougeL_baseline": 28.0647,
+      "rougeL_cad": 28.0722,
+      "rougeL_delta": 0.007488260998218034,
+      "rougeL_ci95": [
+        -0.3229503243047835,
+        0.3501933923862825
+      ],
+      "bertscore_baseline": 75.45592348884654,
+      "bertscore_cad": 75.43128728204303,
+      "bertscore_delta": -0.024636206803498446,
+      "bertscore_ci95": [
+        -0.13040715781626877,
+        0.08473565258361672
+      ]
+    },
+    "i42d": {
+      "n": 300,
+      "rougeL_baseline": 27.6215,
+      "rougeL_cad": 28.6622,
+      "rougeL_delta": 1.0406264349256544,
+      "rougeL_ci95": [
+        0.056730346445906334,
+        2.0386083320165342
+      ],
+      "bertscore_baseline": 75.24656355381012,
+      "bertscore_cad": 75.63428058226903,
+      "bertscore_delta": 0.38771702845891315,
+      "bertscore_ci95": [
+        0.05520913600921631,
+        0.7327014302213987
+      ]
+    },
+    "original_pilot": {
+      "n": 300,
+      "rougeL_baseline": 27.2766,
+      "rougeL_cad": 26.6858,
+      "rougeL_delta": -0.5907879033298419,
+      "rougeL_ci95": [
+        -1.5673249073702313,
+        0.38298915491537133
+      ],
+      "bertscore_baseline": 75.33720686038335,
+      "bertscore_cad": 75.0091120004654,
+      "bertscore_delta": -0.32809485991795856,
+      "bertscore_ci95": [
+        -0.6538398390014966,
+        -0.01062521537144983
+      ]
+    }
+  },
+  "limitations": [
+    "No direct Google Drive access. Absence of mounted test ZIP does not establish that I36 never ran.",
+    "BERTScore aggregation and bootstrap checked, BERT encoder not rerun.",
+    "Factuality not read; alpha=0.10 not rated.",
+    "I36 old notebook archives interrupted partial predictions and starts over; no explicit test-revision equality check."
+  ]
+}

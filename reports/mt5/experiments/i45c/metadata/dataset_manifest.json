@@ -1,0 +1,14 @@
+{
+  "dataset_id": "hnhung/DS201",
+  "revision": "f893f4ada30aae3c915e07a8330ed96ab06e0848",
+  "group_revision": "42856650cd0293317bae6345b7574950a92ba929",
+  "split_used": "test",
+  "records": 3000,
+  "test_id_sha256": "a20f1325324fba8f63e98ccc314835e757d83ee419cb46714002f86cdc818ab8",
+  "test_payload_sha256": "c030399e19799472fc1df4640d006a5f2cfee6f6d7b15c147905030d71b051a0",
+  "exact_id_text_summary_source_match": true,
+  "same_order_across_revisions": true,
+  "validation_overlap": 0,
+  "input_column": "text",
+  "reference_column": "summary"
+}

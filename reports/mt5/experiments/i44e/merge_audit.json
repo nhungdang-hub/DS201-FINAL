@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "n": 3000,
+  "full_id_order_sha256": "984f770d7a77decf7bea438397c48d5d54dcfc50fadc731e5f03de23869f4473",
+  "merged_sha256": "b2b7a84d435cc2bea5241bb1e93bb8860130398ad26cde11f419ffe1c8b6ffad",
+  "baseline_sha256": "6576d7504fbd832a83f3ce2a61306947ed6f7369a12c4cc10802557fac13177b",
+  "reused_i42d": 300,
+  "new": 2700,
+  "cohort_sizes": {
+    "full_validation": 3000,
+    "new_2700": 2700,
+    "untouched_by_cad_development": 2398,
+    "i42d": 300,
+    "original_pilot": 300,
+    "demo": 2
+  }
+}

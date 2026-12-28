@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "test_predictions": 6000,
+  "matched_ids": 3000,
+  "nontruncated_identity": 365,
+  "selected_token_budget_pass": 3000,
+  "paired_comparisons_recomputed": 12,
+  "rouge": "recomputed",
+  "bertscore": "reaggregated from saved scores; encoder not rerun",
+  "dataset_identity": "saved manifests checked; no redownload",
+  "latency": "recorded in separate sessions",
+  "python_files_syntax_checked": 7,
+  "notebooks_format_checked": 6,
+  "notebook_code_cells_compiled": 50,
+  "I45B_archive_manifest_hashes_verified": 16,
+  "I45C_archive_manifest_hashes_verified": 23,
+  "shared_source_exact_match_with_I48A": true,
+  "notebook_gpu_replay": "not performed",
+  "powershell_windows_execution": "not performed",
+  "full_repo_regression": "not performed"
+}

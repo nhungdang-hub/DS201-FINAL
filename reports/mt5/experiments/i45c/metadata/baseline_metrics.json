@@ -1,0 +1,15 @@
+{
+  "n_samples": 3000,
+  "rouge1": 30.6771,
+  "rouge2": 17.756,
+  "rougeL": 27.7567,
+  "avg_inference_time_ms": 640.291,
+  "median_inference_time_ms": 617.219,
+  "p95_inference_time_ms": 929.024,
+  "avg_generated_words": 12.835,
+  "avg_generated_tokens": 27.073,
+  "pct_hit_max_len": 0.033,
+  "pct_empty": 0.0,
+  "n_underscore": 0,
+  "n_special_token": 0
+}

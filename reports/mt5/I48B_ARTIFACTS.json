@@ -1,0 +1,53 @@
+{
+  "TV2_I42D_LOW_ALPHA_INPUTS.zip": {
+    "sha256": "c0bc93748053b93f3c69f5dd79f3d68241b2125fee9ecc7cb8fcb0e20c4ca556",
+    "files": 15
+  },
+  "TV2_I42D_LOW_ALPHA_RESULTS.zip": {
+    "sha256": "7b1f2c9b2f268fd878d1daaae4b31c7916ac3a40ca60b20bf4f7482de7ba5d90",
+    "files": 12,
+    "verified_manifest_entries": 11
+  },
+  "TV2_I44B_ABLATION_INPUTS.zip": {
+    "sha256": "e03f6f10e7ed8ed6be489561696214e76626bf20156644f75361aebb00966bda",
+    "files": 26
+  },
+  "TV2_I44C_ABLATION_RESULTS.zip": {
+    "sha256": "bd1d4f0497c7e7cf1ea68bad5e3526883cda56b6e2144e2bd668482b9cc342c5",
+    "files": 8,
+    "verified_manifest_entries": 7
+  },
+  "TV2_I44D_ABLATION_ANALYSIS.zip": {
+    "sha256": "4b223092ee2acd78dde7c185cfa1c53ef34194e2d86e3a747355a8104efb6fb9",
+    "files": 6,
+    "verified_manifest_entries": 5
+  },
+  "TV2_I44E_FULL_VALIDATION_INPUTS.zip": {
+    "sha256": "4d7db44d658cac2d7c6ef99ea163a0c614c4930752da9fed67a1757497afbc22",
+    "files": 30
+  },
+  "TV2_I44E_FULL_VALIDATION_RESULTS.zip": {
+    "sha256": "33017eaa13e22d7d4741cc5c02814fd626ae81264a97a14effb6a35f97a60b50",
+    "files": 27,
+    "verified_manifest_entries": 26
+  },
+  "TV2_I45A_FREEZE_AND_TEST_INVENTORY.zip": {
+    "sha256": "97853197ceea8cce875889dc28aeb2ae14ecde4c57c6c54117426fd15d6e61aa",
+    "files": 7,
+    "verified_manifest_entries": 5
+  },
+  "TV2_I45B_FINAL_TEST_RESULTS.zip": {
+    "sha256": "e55795010add0c38e804197a3ad560c8156142a99214535b7d47ba4d731c2f6a",
+    "files": 17,
+    "verified_manifest_entries": 16
+  },
+  "TV2_I45C_IS1B_TEST_RESULTS.zip": {
+    "sha256": "e76ef71a339b8beab053c1043f79e0304f7b76d5597574212159e4e297bf7fb7",
+    "files": 24,
+    "verified_manifest_entries": 23
+  },
+  "TV2_I45D_FINAL_TEST_HANDOFF.zip": {
+    "sha256": "d94bfffd9c254e30a04afb736401d430993f94d87aac3fc5ef2b7ffbee5b3881",
+    "files": 5
+  }
+}

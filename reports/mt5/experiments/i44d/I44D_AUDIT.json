@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "n": 300,
+  "source_zip_sha256": {
+    "input": "e03f6f10e7ed8ed6be489561696214e76626bf20156644f75361aebb00966bda",
+    "joint": "bd1d4f0497c7e7cf1ea68bad5e3526883cda56b6e2144e2bd668482b9cc342c5",
+    "cad": "32b1628f1571bd975dafaef803a366cc85e16ab0c947658f987df76a1cbae090",
+    "guard": "987ee9a43fc35396cc4add17e49e8213b92bebb1d8158878fe9f8149a18604da"
+  },
+  "input_hashes_verified": 25,
+  "result_hashes_verified": 7,
+  "preflight_checks": 24,
+  "nontruncated_token_id_matches": 36,
+  "same_prediction_bert_max_abs": 1.52587890625e-05,
+  "rouge_recomputed": true,
+  "bertscore_aggregated_not_recomputed": true,
+  "contrasts": {
+    "IS_minus_base": [
+      -0.24039595209527903,
+      -1.6873997963239762,
+      1.0827714568355997
+    ],
+    "CAD_minus_base": [
+      -0.9358632477717088,
+      -2.2608473868879426,
+      0.36762948932837164
+    ],
+    "joint_minus_base": [
+      -1.0796687356363208,
+      -2.584743965283027,
+      0.3454793306167817
+    ],
+    "joint_minus_IS": [
+      -0.8392727835410418,
+      -2.1315525685690284,
+      0.4616984128318812
+    ],
+    "joint_minus_CAD": [
+      -0.1438054878646118,
+      -1.6110959082191805,
+      1.3230847998237476
+    ],
+    "interaction": [
+      0.09659046423066722,
+      -1.6096170627275903,
+      1.8440421931163646
+    ],
+    "BERT_joint_minus_base": [
+      -0.6246925099690755,
+      -1.1163266646067302,
+      -0.14280603853861495
+    ],
+    "BERT_interaction": [
+      0.11811346689860026,
+      -0.4153549639383952,
+      0.6506534878412882
+    ],
+    "guard_G04_minus_CAD1": [
+      -0.050714521321157474,
+      -0.8809849987021611,
+      0.7759964581028119
+    ]
+  },
+  "identical_to_baseline": {
+    "Baseline": 300,
+    "IS1b": 100,
+    "CAD1": 59,
+    "Joint": 48,
+    "CAD0": 300,
+    "CAD2": 18,
+    "CAD3": 3,
+    "CAD4": 1,
+    "G01": 300,
+    "G02": 178,
+    "G03": 59,
+    "G04": 67,
+    "G05": 25
+  },
+  "cad1_oracle_gain_not_deployable": 2.9505537311841983,
+  "descriptive_correlations_CAD1_delta": {
+    "source_tokens": 0.020903275197991292,
+    "baseline_word_count": -0.10532182193680883
+  },
+  "joint_win_tie_loss": [
+    110,
+    68,
+    122
+  ],
+  "cad1_win_tie_loss": [
+    105,
+    81,
+    114
+  ],
+  "cad1_IS_interaction_truncated": [
+    0.1097618911712129,
+    -1.8485202290946958,
+    2.1169270160815183
+  ],
+  "notes": [
+    "All analyses exploratory on development pilot; no independent confirmation.",
+    "Output repetition is surface proxy, not factuality.",
+    "No factuality forms or answer key read.",
+    "Latency recorded across runs, not controlled new benchmark."
+  ]
+}

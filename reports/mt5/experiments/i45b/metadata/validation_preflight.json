@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "scope": "decoded headline equality, not raw token ID equality",
+  "checks_count": 12
+}

@@ -1,0 +1,24 @@
+{
+  "beam": 3,
+  "split": "test",
+  "peak_gpu_mem_mb": 1230.6,
+  "env": {
+    "execution_platform": "Google Colab",
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "cudnn": 92400,
+    "gpu_count_visible": 1,
+    "gpu": "Tesla T4",
+    "gpu_total_memory_gib": 14.563,
+    "driver": "580.82.07",
+    "transformers": "4.57.6",
+    "sentencepiece": "0.2.2",
+    "numpy": "2.4.6",
+    "datasets": "3.6.0"
+  },
+  "peak_reserved_mib": 1274.0,
+  "sessions": 1,
+  "memory_note": "maximum allocated over committed inference chunks, after warmup; excludes BERTScore"
+}

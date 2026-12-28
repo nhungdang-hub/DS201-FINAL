@@ -1,0 +1,68 @@
+{
+  "n": 300,
+  "split": "validation",
+  "baseline": {
+    "n_samples": 300,
+    "rouge1": 30.7976,
+    "rouge2": 18.1115,
+    "rougeL": 27.6215,
+    "avg_inference_time_ms": 694.964,
+    "median_inference_time_ms": 666.218,
+    "p95_inference_time_ms": 1043.132,
+    "avg_generated_words": 12.833,
+    "avg_generated_tokens": 26.99,
+    "pct_hit_max_len": 0.0,
+    "pct_empty": 0.0,
+    "n_underscore": 0,
+    "n_special_token": 0
+  },
+  "low_alpha": {
+    "n_samples": 300,
+    "rouge1": 32.062,
+    "rouge2": 18.9354,
+    "rougeL": 28.6622,
+    "avg_inference_time_ms": 1363.913,
+    "median_inference_time_ms": 1312.361,
+    "p95_inference_time_ms": 1969.182,
+    "avg_generated_words": 13.2,
+    "avg_generated_tokens": 27.36,
+    "pct_hit_max_len": 0.333,
+    "pct_empty": 0.0,
+    "n_underscore": 0,
+    "n_special_token": 0
+  },
+  "contrasts": {
+    "rouge1": {
+      "delta": 1.2643553486402797,
+      "ci95": [
+        0.19661135230166624,
+        2.3284557831069175
+      ],
+      "wins": 82,
+      "ties": 146,
+      "losses": 72
+    },
+    "rouge2": {
+      "delta": 0.8239186488777217,
+      "ci95": [
+        -0.004307849259600304,
+        1.6698708771308262
+      ],
+      "wins": 71,
+      "ties": 164,
+      "losses": 65
+    },
+    "rougeL": {
+      "delta": 1.0406264349256544,
+      "ci95": [
+        0.056730346445906334,
+        2.0386083320165342
+      ],
+      "wins": 83,
+      "ties": 144,
+      "losses": 73
+    }
+  },
+  "gate_rouge": true,
+  "latency_note": "Baseline and CAD timing measured in separate sessions; not a controlled benchmark."
+}

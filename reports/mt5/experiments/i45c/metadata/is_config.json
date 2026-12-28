@@ -1,0 +1,12 @@
+{
+  "method": "IS1b",
+  "head_ratio": 0.7,
+  "input_length": 768,
+  "cad_enabled": false,
+  "alpha": 0,
+  "beam": 3,
+  "selector_sha256": "129a2c800a62643148a3c951efbd73438c014226919d1461e4105ad3b9b3b93f",
+  "selection_version": "ds201-is-v1.0",
+  "scope": "fixed comparison branch; baseline remains primary; no test-driven tuning",
+  "chronology": "IS1b proposed before baseline test result was viewed; final group-wide approval not independently verified"
+}
