@@ -110,9 +110,21 @@ const qa = (() => {
     assert(host("#step").value === "1" && state().loops === 0, "Beam step and method");
     host(".beam-node").dispatchEvent(new MouseEvent("click", {bubbles:true}));
     assert(host("#beamInspect").textContent.includes("t=2"), "Trace candidate inspector");
+    click("#results");
+    assert(host("#resultsDialog").open, "Final-test evidence dialog opens");
+    const evidence = host("#resultsDialog").textContent;
+    for (const term of ["IS0", "IS1b", "28,1312", "27,7567", "27,8627", "Factuality chưa được đánh giá", "không phải metric của 12 replay runs"]) {
+      assert(evidence.includes(term), "Evidence disclosure: " + term);
+    }
+    host("#resultsDialog").close();
+    click("#about");
+    const about = host("#dialog").textContent;
+    assert(host("#dialog").open && about.includes("recorded inference") && about.includes("không phải live inference"), "Replay scope disclosure");
+    assert(about.includes("IS4a") && about.includes("IS1b") && about.includes("CAD không được sử dụng"), "Historical/final configuration distinction");
+    host("#dialog").close();
     click("#reset");
     assert(state().stage === "Read" && state().loops === 0, "Full restart");
-    results.push("restart, case switch, stage navigation, attention controls and beam inspection");
+    results.push("restart, case switch, stage navigation, attention controls, beam inspection and final-evidence disclosures");
     return results;
   }
 
