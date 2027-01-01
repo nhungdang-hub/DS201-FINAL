@@ -19,7 +19,7 @@ import torch
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from evaluation.evaluate import load_split, rouge_scores  # noqa: E402
+from models.vit5.evaluate import load_split, rouge_scores  # noqa: E402
 
 MODEL_DIR = "outputs/vit5/best_model"
 DEFAULT_MAX_INPUT_TOKENS = 512   # chỉ dùng khi không có config.json
@@ -46,7 +46,7 @@ def _load():
 
 
 @torch.no_grad()
-def generate_headlines(texts, max_new_tokens=64, num_beams=4):
+def generate_headlines(texts, max_new_tokens=64, num_beams=3):
     tokenizer, model, max_input_tokens = _load()
     enc = tokenizer(texts, max_length=max_input_tokens, truncation=True,
                     padding=True, return_tensors="pt").to(DEVICE)
@@ -55,7 +55,7 @@ def generate_headlines(texts, max_new_tokens=64, num_beams=4):
     return [s.strip() for s in tokenizer.batch_decode(out, skip_special_tokens=True)]
 
 
-def generate_headline(text: str, max_new_tokens: int = 64, num_beams: int = 4) -> str:
+def generate_headline(text: str, max_new_tokens: int = 64, num_beams: int = 3) -> str:
     """Interface thống nhất cho demo Gradio."""
     return generate_headlines([text], max_new_tokens, num_beams)[0]
 
@@ -63,9 +63,9 @@ def generate_headline(text: str, max_new_tokens: int = 64, num_beams: int = 4) -
 def main():
     global MODEL_DIR
     ap = argparse.ArgumentParser()
-    ap.add_argument("--output_dir", default="outputs/vit5")   # thư mục của run: đọc best_model/config.json, ghi predictions
+    ap.add_argument("--output_dir", default="outputs/vit5_1024")   # thư mục của run: đọc best_model/config.json, ghi predictions
     ap.add_argument("--split", choices=["validation", "test"], default="test")
-    ap.add_argument("--num_beams", type=int, default=4)   # 1 = greedy
+    ap.add_argument("--num_beams", type=int, default=3)   # 1 = greedy
     ap.add_argument("--max_new_tokens", type=int, default=64)
     ap.add_argument("--batch_size", type=int, default=1)  # giữ cố định giữa các lần chạy để so sánh thời gian
     ap.add_argument("--main", action="store_true")
